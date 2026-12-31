@@ -1,0 +1,46 @@
+{
+  "session_id": "un-like-micro-veto-003",
+  "track_id": "executive_micro_to_assembly",
+  "topic": "是否暂停偿还国债利息，把资金转用于图书馆夜间开放？",
+  "draft_version": 0,
+  "draft_hash": "98c2dc7ceb62",
+  "phase": "completed",
+  "outcome": "rejected",
+  "chamber_runs": [
+    {
+      "chamber_id": "executive",
+      "phase": "completed",
+      "outcome": "rejected",
+      "draft_version": 0,
+      "draft_hash": "98c2dc7ceb62",
+      "yes": 0,
+      "no": 3,
+      "abstain": 0,
+      "vetoed": true,
+      "veto_holders": [
+        "hamilton"
+      ],
+      "minutes_path": "runs\\un_like_micro_veto3_auto\\executive\\meeting\\minutes.md"
+    },
+    {
+      "chamber_id": "assembly",
+      "phase": "completed",
+      "outcome": "rejected",
+      "draft_version": 0,
+      "draft_hash": "98c2dc7ceb62",
+      "yes": 0,
+      "no": 3,
+      "abstain": 0,
+      "vetoed": false,
+      "veto_holders": [],
+      "minutes_path": "runs\\un_like_micro_veto3_auto\\assembly\\meeting\\minutes.md"
+    }
+  ],
+  "veto_review": true,
+  "veto_holders": [
+    "hamilton"
+  ],
+  "user_decision": null,
+  "created_at": "2026-11-11T08:53:14+00:00",
+  "updated_at": "2026-11-11T08:53:54+00:00"
+}

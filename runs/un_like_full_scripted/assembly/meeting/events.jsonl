@@ -1,0 +1,92 @@
+{"seq": 1, "type": "session_started", "actor_id": null, "payload": {"topic": "是否批准向冲突地区部署维和部队？", "track": "executive"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 2, "type": "opened", "actor_id": null, "payload": {"quorum_required": 8}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 3, "type": "stage_changed", "actor_id": null, "payload": {"stage": "agenda", "index": 1}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 4, "type": "agenda_adopted", "actor_id": null, "payload": {"items": ["维和部署授权"]}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 5, "type": "stage_changed", "actor_id": null, "payload": {"stage": "general_debate", "index": 2}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 6, "type": "speech", "actor_id": "hamilton", "payload": {"text": "我支持有期限、可评估的试点，并关注执行条件。", "stage": "general_debate"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 7, "type": "speech", "actor_id": "lincoln", "payload": {"text": "我支持有期限、可评估的试点，并关注执行条件。", "stage": "general_debate"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 8, "type": "speech", "actor_id": "mandela", "payload": {"text": "我支持有期限、可评估的试点，并关注执行条件。", "stage": "general_debate"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 9, "type": "speech", "actor_id": "p_4", "payload": {"text": "我支持有期限、可评估的试点，并关注执行条件。", "stage": "general_debate"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 10, "type": "speech", "actor_id": "p_5", "payload": {"text": "我支持有期限、可评估的试点，并关注执行条件。", "stage": "general_debate"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 11, "type": "speech", "actor_id": "m_1", "payload": {"text": "我支持有期限、可评估的试点，并关注执行条件。", "stage": "general_debate"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 12, "type": "speech", "actor_id": "m_2", "payload": {"text": "我支持有期限、可评估的试点，并关注执行条件。", "stage": "general_debate"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 13, "type": "speech", "actor_id": "m_3", "payload": {"text": "我支持有期限、可评估的试点，并关注执行条件。", "stage": "general_debate"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 14, "type": "speech", "actor_id": "m_4", "payload": {"text": "我支持有期限、可评估的试点，并关注执行条件。", "stage": "general_debate"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 15, "type": "speech", "actor_id": "m_5", "payload": {"text": "我支持有期限、可评估的试点，并关注执行条件。", "stage": "general_debate"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 16, "type": "speech", "actor_id": "m_6", "payload": {"text": "我支持有期限、可评估的试点，并关注执行条件。", "stage": "general_debate"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 17, "type": "speech", "actor_id": "m_7", "payload": {"text": "我支持有期限、可评估的试点，并关注执行条件。", "stage": "general_debate"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 18, "type": "speech", "actor_id": "m_8", "payload": {"text": "我支持有期限、可评估的试点，并关注执行条件。", "stage": "general_debate"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 19, "type": "speech", "actor_id": "m_9", "payload": {"text": "我支持有期限、可评估的试点，并关注执行条件。", "stage": "general_debate"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 20, "type": "speech", "actor_id": "m_10", "payload": {"text": "我支持有期限、可评估的试点，并关注执行条件。", "stage": "general_debate"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 21, "type": "motion_moved", "actor_id": "hamilton", "payload": {"id": "motion_1", "type": "close_debate", "actor_id": "hamilton", "target_id": null, "text": "", "status": "proposed"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 22, "type": "vote_cast", "actor_id": "hamilton", "payload": {"target_type": "motion", "target_id": "motion_1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 23, "type": "vote_cast", "actor_id": "lincoln", "payload": {"target_type": "motion", "target_id": "motion_1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 24, "type": "vote_cast", "actor_id": "mandela", "payload": {"target_type": "motion", "target_id": "motion_1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 25, "type": "vote_cast", "actor_id": "p_4", "payload": {"target_type": "motion", "target_id": "motion_1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 26, "type": "vote_cast", "actor_id": "p_5", "payload": {"target_type": "motion", "target_id": "motion_1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 27, "type": "vote_cast", "actor_id": "m_1", "payload": {"target_type": "motion", "target_id": "motion_1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 28, "type": "vote_cast", "actor_id": "m_2", "payload": {"target_type": "motion", "target_id": "motion_1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 29, "type": "vote_cast", "actor_id": "m_3", "payload": {"target_type": "motion", "target_id": "motion_1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 30, "type": "vote_cast", "actor_id": "m_4", "payload": {"target_type": "motion", "target_id": "motion_1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 31, "type": "vote_cast", "actor_id": "m_5", "payload": {"target_type": "motion", "target_id": "motion_1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 32, "type": "vote_cast", "actor_id": "m_6", "payload": {"target_type": "motion", "target_id": "motion_1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 33, "type": "vote_cast", "actor_id": "m_7", "payload": {"target_type": "motion", "target_id": "motion_1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 34, "type": "vote_cast", "actor_id": "m_8", "payload": {"target_type": "motion", "target_id": "motion_1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 35, "type": "vote_cast", "actor_id": "m_9", "payload": {"target_type": "motion", "target_id": "motion_1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 36, "type": "vote_cast", "actor_id": "m_10", "payload": {"target_type": "motion", "target_id": "motion_1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 37, "type": "vote_closed", "actor_id": null, "payload": {"id": "vote_1", "target_type": "motion", "target_id": "motion_1", "target_version": null, "target_hash": "", "kind": "procedural", "rule": "simple_majority", "denominator": "present_and_voting", "quorum_required": 8, "quorum_met": true, "choices": {"hamilton": "aye", "lincoln": "aye", "mandela": "aye", "p_4": "aye", "p_5": "aye", "m_1": "aye", "m_2": "aye", "m_3": "aye", "m_4": "aye", "m_5": "aye", "m_6": "aye", "m_7": "aye", "m_8": "aye", "m_9": "aye", "m_10": "aye"}, "yes": 15, "no": 0, "abstain": 0, "passed": true, "vetoed": false, "veto_holders": [], "closed": true, "note": ""}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 38, "type": "stage_changed", "actor_id": null, "payload": {"stage": "plenary_debate", "index": 4}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 39, "type": "amendment_proposed", "actor_id": "hamilton", "payload": {"id": "amendment_1", "target_id": "draft-1", "base_version": 0, "clause_index": 3, "operation": "replace", "text": "试点结束前提交公开评估报告；未达门槛则自动退出；续办须重新表决。", "reason": "增加可核验的退出条件。", "author_id": "hamilton", "status": "proposed"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 40, "type": "motion_moved", "actor_id": "hamilton", "payload": {"id": "motion_2", "type": "close_debate", "actor_id": "hamilton", "target_id": null, "text": "", "status": "proposed"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 41, "type": "vote_cast", "actor_id": "hamilton", "payload": {"target_type": "motion", "target_id": "motion_2", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 42, "type": "vote_cast", "actor_id": "lincoln", "payload": {"target_type": "motion", "target_id": "motion_2", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 43, "type": "vote_cast", "actor_id": "mandela", "payload": {"target_type": "motion", "target_id": "motion_2", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 44, "type": "vote_cast", "actor_id": "p_4", "payload": {"target_type": "motion", "target_id": "motion_2", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 45, "type": "vote_cast", "actor_id": "p_5", "payload": {"target_type": "motion", "target_id": "motion_2", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 46, "type": "vote_cast", "actor_id": "m_1", "payload": {"target_type": "motion", "target_id": "motion_2", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 47, "type": "vote_cast", "actor_id": "m_2", "payload": {"target_type": "motion", "target_id": "motion_2", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 48, "type": "vote_cast", "actor_id": "m_3", "payload": {"target_type": "motion", "target_id": "motion_2", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 49, "type": "vote_cast", "actor_id": "m_4", "payload": {"target_type": "motion", "target_id": "motion_2", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 50, "type": "vote_cast", "actor_id": "m_5", "payload": {"target_type": "motion", "target_id": "motion_2", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 51, "type": "vote_cast", "actor_id": "m_6", "payload": {"target_type": "motion", "target_id": "motion_2", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 52, "type": "vote_cast", "actor_id": "m_7", "payload": {"target_type": "motion", "target_id": "motion_2", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 53, "type": "vote_cast", "actor_id": "m_8", "payload": {"target_type": "motion", "target_id": "motion_2", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 54, "type": "vote_cast", "actor_id": "m_9", "payload": {"target_type": "motion", "target_id": "motion_2", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 55, "type": "vote_cast", "actor_id": "m_10", "payload": {"target_type": "motion", "target_id": "motion_2", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 56, "type": "vote_closed", "actor_id": null, "payload": {"id": "vote_2", "target_type": "motion", "target_id": "motion_2", "target_version": null, "target_hash": "", "kind": "procedural", "rule": "simple_majority", "denominator": "present_and_voting", "quorum_required": 8, "quorum_met": true, "choices": {"hamilton": "aye", "lincoln": "aye", "mandela": "aye", "p_4": "aye", "p_5": "aye", "m_1": "aye", "m_2": "aye", "m_3": "aye", "m_4": "aye", "m_5": "aye", "m_6": "aye", "m_7": "aye", "m_8": "aye", "m_9": "aye", "m_10": "aye"}, "yes": 15, "no": 0, "abstain": 0, "passed": true, "vetoed": false, "veto_holders": [], "closed": true, "note": ""}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 57, "type": "stage_changed", "actor_id": null, "payload": {"stage": "amendment_vote", "index": 5}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 58, "type": "vote_cast", "actor_id": "hamilton", "payload": {"target_type": "amendment", "target_id": "amendment_1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 59, "type": "vote_cast", "actor_id": "lincoln", "payload": {"target_type": "amendment", "target_id": "amendment_1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 60, "type": "vote_cast", "actor_id": "mandela", "payload": {"target_type": "amendment", "target_id": "amendment_1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 61, "type": "vote_cast", "actor_id": "p_4", "payload": {"target_type": "amendment", "target_id": "amendment_1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 62, "type": "vote_cast", "actor_id": "p_5", "payload": {"target_type": "amendment", "target_id": "amendment_1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 63, "type": "vote_cast", "actor_id": "m_1", "payload": {"target_type": "amendment", "target_id": "amendment_1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 64, "type": "vote_cast", "actor_id": "m_2", "payload": {"target_type": "amendment", "target_id": "amendment_1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 65, "type": "vote_cast", "actor_id": "m_3", "payload": {"target_type": "amendment", "target_id": "amendment_1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 66, "type": "vote_cast", "actor_id": "m_4", "payload": {"target_type": "amendment", "target_id": "amendment_1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 67, "type": "vote_cast", "actor_id": "m_5", "payload": {"target_type": "amendment", "target_id": "amendment_1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 68, "type": "vote_cast", "actor_id": "m_6", "payload": {"target_type": "amendment", "target_id": "amendment_1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 69, "type": "vote_cast", "actor_id": "m_7", "payload": {"target_type": "amendment", "target_id": "amendment_1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 70, "type": "vote_cast", "actor_id": "m_8", "payload": {"target_type": "amendment", "target_id": "amendment_1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 71, "type": "vote_cast", "actor_id": "m_9", "payload": {"target_type": "amendment", "target_id": "amendment_1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 72, "type": "vote_cast", "actor_id": "m_10", "payload": {"target_type": "amendment", "target_id": "amendment_1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 73, "type": "vote_closed", "actor_id": null, "payload": {"id": "vote_3", "target_type": "amendment", "target_id": "amendment_1", "target_version": 0, "target_hash": "3a600491b807", "kind": "substantive", "rule": "simple_majority", "denominator": "present_and_voting", "quorum_required": 8, "quorum_met": true, "choices": {"hamilton": "aye", "lincoln": "aye", "mandela": "aye", "p_4": "aye", "p_5": "aye", "m_1": "aye", "m_2": "aye", "m_3": "aye", "m_4": "aye", "m_5": "aye", "m_6": "aye", "m_7": "aye", "m_8": "aye", "m_9": "aye", "m_10": "aye"}, "yes": 15, "no": 0, "abstain": 0, "passed": true, "vetoed": false, "veto_holders": [], "closed": true, "note": ""}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 74, "type": "amendment_adopted", "actor_id": null, "payload": {"amendment_id": "amendment_1", "draft_version": 1, "hash": "42b1e9f06acc"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 75, "type": "stage_changed", "actor_id": null, "payload": {"stage": "final_vote", "index": 6}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 76, "type": "vote_cast", "actor_id": "hamilton", "payload": {"target_type": "draft", "target_id": "draft-1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 77, "type": "vote_cast", "actor_id": "lincoln", "payload": {"target_type": "draft", "target_id": "draft-1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 78, "type": "vote_cast", "actor_id": "mandela", "payload": {"target_type": "draft", "target_id": "draft-1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 79, "type": "vote_cast", "actor_id": "p_4", "payload": {"target_type": "draft", "target_id": "draft-1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 80, "type": "vote_cast", "actor_id": "p_5", "payload": {"target_type": "draft", "target_id": "draft-1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 81, "type": "vote_cast", "actor_id": "m_1", "payload": {"target_type": "draft", "target_id": "draft-1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 82, "type": "vote_cast", "actor_id": "m_2", "payload": {"target_type": "draft", "target_id": "draft-1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 83, "type": "vote_cast", "actor_id": "m_3", "payload": {"target_type": "draft", "target_id": "draft-1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 84, "type": "vote_cast", "actor_id": "m_4", "payload": {"target_type": "draft", "target_id": "draft-1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 85, "type": "vote_cast", "actor_id": "m_5", "payload": {"target_type": "draft", "target_id": "draft-1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 86, "type": "vote_cast", "actor_id": "m_6", "payload": {"target_type": "draft", "target_id": "draft-1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 87, "type": "vote_cast", "actor_id": "m_7", "payload": {"target_type": "draft", "target_id": "draft-1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 88, "type": "vote_cast", "actor_id": "m_8", "payload": {"target_type": "draft", "target_id": "draft-1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 89, "type": "vote_cast", "actor_id": "m_9", "payload": {"target_type": "draft", "target_id": "draft-1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 90, "type": "vote_cast", "actor_id": "m_10", "payload": {"target_type": "draft", "target_id": "draft-1", "choice": "aye"}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 91, "type": "vote_closed", "actor_id": null, "payload": {"id": "vote_4", "target_type": "draft", "target_id": "draft-1", "target_version": 1, "target_hash": "42b1e9f06acc", "kind": "substantive", "rule": "simple_majority", "denominator": "present_and_voting", "quorum_required": 8, "quorum_met": true, "choices": {"hamilton": "aye", "lincoln": "aye", "mandela": "aye", "p_4": "aye", "p_5": "aye", "m_1": "aye", "m_2": "aye", "m_3": "aye", "m_4": "aye", "m_5": "aye", "m_6": "aye", "m_7": "aye", "m_8": "aye", "m_9": "aye", "m_10": "aye"}, "yes": 15, "no": 0, "abstain": 0, "passed": true, "vetoed": false, "veto_holders": [], "closed": true, "note": ""}, "created_at": "2026-11-13T08:53:09+00:00"}
+{"seq": 92, "type": "awaiting_user", "actor_id": null, "payload": {"outcome": "pending_user", "draft_version": 1, "draft_hash": "42b1e9f06acc", "yes": 15, "no": 0, "abstain": 0, "requires_user_approval": true, "reason": ""}, "created_at": "2026-11-13T08:53:09+00:00"}

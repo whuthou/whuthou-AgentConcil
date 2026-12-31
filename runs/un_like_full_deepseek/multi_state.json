@@ -1,0 +1,54 @@
+{
+  "session_id": "un-like-full-001",
+  "track_id": "executive",
+  "topic": "是否批准向冲突地区部署维和部队？",
+  "draft_version": 1,
+  "draft_hash": "f3b51152fb12",
+  "phase": "awaiting_user",
+  "outcome": "pending_user",
+  "chamber_runs": [
+    {
+      "chamber_id": "executive",
+      "phase": "completed",
+      "outcome": "rejected",
+      "draft_version": 0,
+      "draft_hash": "3a600491b807",
+      "yes": 0,
+      "no": 15,
+      "abstain": 0,
+      "vetoed": true,
+      "veto_holders": [
+        "hamilton",
+        "lincoln",
+        "mandela",
+        "p_4",
+        "p_5"
+      ],
+      "minutes_path": "runs\\un_like_full_deepseek\\executive\\meeting\\minutes.md"
+    },
+    {
+      "chamber_id": "assembly",
+      "phase": "awaiting_user",
+      "outcome": "pending_user",
+      "draft_version": 1,
+      "draft_hash": "f3b51152fb12",
+      "yes": 14,
+      "no": 1,
+      "abstain": 0,
+      "vetoed": false,
+      "veto_holders": [],
+      "minutes_path": "runs\\un_like_full_deepseek\\assembly\\meeting\\minutes.md"
+    }
+  ],
+  "veto_review": true,
+  "veto_holders": [
+    "hamilton",
+    "lincoln",
+    "mandela",
+    "p_4",
+    "p_5"
+  ],
+  "user_decision": null,
+  "created_at": "2026-11-13T10:02:21+00:00",
+  "updated_at": "2026-11-13T10:05:23+00:00"
+}

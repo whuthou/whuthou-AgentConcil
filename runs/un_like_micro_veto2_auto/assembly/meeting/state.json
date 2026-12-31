@@ -1,0 +1,1284 @@
+{
+  "session_id": "un-like-micro-veto-002-assembly",
+  "parliament": {
+    "id": "un-like-micro-001",
+    "name": "微型联合国式跨厅议会",
+    "version": "0.1",
+    "description": "3 席执行委员会（2 常任 + 1 选举）先表决，再交大会确认/审议； 用户保留最终批准权。用于验证跨厅交接，不是完整联合国。",
+    "chambers": [
+      {
+        "id": "executive",
+        "name": "执行委员会（3 席）",
+        "kind": "executive",
+        "seats": {
+          "mode": "permanent_plus_elected",
+          "total": 3,
+          "permanent": 2,
+          "elected": 1,
+          "observers": 0,
+          "selection": "assignment",
+          "permanent_members": [],
+          "notes": "3 席，2 常任 + 1 选举；用于最小否决验证"
+        },
+        "quorum": 0.6,
+        "roles": [
+          {
+            "id": "president",
+            "title": "主席",
+            "kind": "presiding",
+            "count": 1,
+            "voting": false,
+            "neutrality": true,
+            "duties": [
+              "主持会议",
+              "裁定程序问题",
+              "掌握时间与议程"
+            ],
+            "notes": ""
+          },
+          {
+            "id": "permanent_member",
+            "title": "常任成员",
+            "kind": "permanent",
+            "count": 2,
+            "voting": true,
+            "neutrality": false,
+            "duties": [
+              "参与执行轨道表决",
+              "在实质事项上行使否决权"
+            ],
+            "notes": ""
+          },
+          {
+            "id": "member",
+            "title": "议员",
+            "kind": "member",
+            "count": 1,
+            "voting": true,
+            "neutrality": false,
+            "duties": [
+              "阅读简报与文本",
+              "发言、提案、修正、表决"
+            ],
+            "notes": ""
+          },
+          {
+            "id": "clerk",
+            "title": "书记",
+            "kind": "secretariat",
+            "count": 1,
+            "voting": false,
+            "neutrality": true,
+            "duties": [
+              "登记文本与版本",
+              "统计票数",
+              "保存纪要"
+            ],
+            "notes": ""
+          }
+        ],
+        "voting": {
+          "procedural": {
+            "threshold": "two_thirds",
+            "denominator": "all_seats",
+            "value": null,
+            "abstention": "ignore",
+            "tie": "status_quo",
+            "veto": null
+          },
+          "substantive": {
+            "threshold": "two_thirds",
+            "denominator": "all_seats",
+            "value": null,
+            "abstention": "ignore",
+            "tie": "status_quo",
+            "veto": {
+              "enabled": true,
+              "holders": [
+                "permanent_member"
+              ],
+              "scope": "substantive_only",
+              "effect": "block",
+              "review": "assembly_debate",
+              "notes": ""
+            }
+          },
+          "roll_call": true,
+          "explanation_of_vote": true
+        },
+        "motions": [
+          {
+            "id": "point_of_order",
+            "label": "程序问题",
+            "kind": "procedural",
+            "vote_kind": "procedural",
+            "precedence": 100,
+            "debatable": false,
+            "description": "立即裁决程序争议；不得借机讨论实质。"
+          },
+          {
+            "id": "suspend_meeting",
+            "label": "暂停会议",
+            "kind": "procedural",
+            "vote_kind": "procedural",
+            "precedence": 90,
+            "debatable": false,
+            "description": ""
+          },
+          {
+            "id": "adjourn_meeting",
+            "label": "休会",
+            "kind": "procedural",
+            "vote_kind": "procedural",
+            "precedence": 80,
+            "debatable": false,
+            "description": ""
+          },
+          {
+            "id": "close_debate",
+            "label": "终止辩论",
+            "kind": "procedural",
+            "vote_kind": "procedural",
+            "precedence": 60,
+            "debatable": true,
+            "description": ""
+          },
+          {
+            "id": "divide_proposal",
+            "label": "分段表决",
+            "kind": "procedural",
+            "vote_kind": "procedural",
+            "precedence": 40,
+            "debatable": true,
+            "description": ""
+          },
+          {
+            "id": "amend",
+            "label": "修正",
+            "kind": "substantive",
+            "vote_kind": "substantive",
+            "precedence": 30,
+            "debatable": true,
+            "description": ""
+          },
+          {
+            "id": "reconsider",
+            "label": "重新审议",
+            "kind": "substantive",
+            "vote_kind": "substantive",
+            "precedence": 10,
+            "debatable": true,
+            "description": ""
+          },
+          {
+            "id": "request_information",
+            "label": "请求情报",
+            "kind": "information",
+            "vote_kind": "procedural",
+            "precedence": 5,
+            "debatable": false,
+            "description": "要求 Lead 补充数据或定义接口。"
+          },
+          {
+            "id": "adjourn_debate",
+            "label": "暂停辩论",
+            "kind": "procedural",
+            "vote_kind": "procedural",
+            "precedence": 70,
+            "debatable": true,
+            "description": ""
+          },
+          {
+            "id": "withdraw",
+            "label": "撤回",
+            "kind": "procedural",
+            "vote_kind": "procedural",
+            "precedence": 20,
+            "debatable": false,
+            "description": ""
+          },
+          {
+            "id": "recusal",
+            "label": "回避动议",
+            "kind": "procedural",
+            "vote_kind": "procedural",
+            "precedence": 4,
+            "debatable": true,
+            "description": ""
+          }
+        ],
+        "stages": [
+          {
+            "id": "call_to_order",
+            "label": "开会",
+            "kind": "call_to_order",
+            "allowed_motions": [
+              "point_of_order",
+              "suspend_meeting",
+              "adjourn_meeting"
+            ],
+            "timebox_minutes": 5,
+            "description": ""
+          },
+          {
+            "id": "agenda",
+            "label": "通过议程",
+            "kind": "agenda",
+            "allowed_motions": [
+              "point_of_order",
+              "suspend_meeting",
+              "adjourn_meeting"
+            ],
+            "timebox_minutes": 10,
+            "description": ""
+          },
+          {
+            "id": "plenary_debate",
+            "label": "全会辩论",
+            "kind": "debate",
+            "allowed_motions": [
+              "point_of_order",
+              "suspend_meeting",
+              "adjourn_debate",
+              "close_debate",
+              "amend",
+              "divide_proposal",
+              "request_information",
+              "recusal"
+            ],
+            "timebox_minutes": 20,
+            "description": ""
+          },
+          {
+            "id": "amendment_vote",
+            "label": "修正案表决",
+            "kind": "amendment",
+            "allowed_motions": [
+              "point_of_order",
+              "divide_proposal",
+              "withdraw"
+            ],
+            "timebox_minutes": 10,
+            "description": ""
+          },
+          {
+            "id": "final_vote",
+            "label": "最终表决",
+            "kind": "vote",
+            "allowed_motions": [
+              "point_of_order",
+              "divide_proposal"
+            ],
+            "timebox_minutes": 10,
+            "description": ""
+          },
+          {
+            "id": "archive",
+            "label": "归档",
+            "kind": "archive",
+            "allowed_motions": [],
+            "timebox_minutes": 5,
+            "description": ""
+          }
+        ],
+        "description": "3 席执行委员会：2 常任 + 1 选举；2 票门槛；实质事项可否决。"
+      },
+      {
+        "id": "assembly",
+        "name": "大会",
+        "kind": "plenary",
+        "seats": {
+          "mode": "all_members",
+          "total": null,
+          "permanent": 0,
+          "elected": 0,
+          "observers": 0,
+          "selection": "assignment",
+          "permanent_members": [],
+          "notes": "所有议员；适合大会轨道"
+        },
+        "quorum": 0.5,
+        "roles": [
+          {
+            "id": "speaker",
+            "title": "议长",
+            "kind": "presiding",
+            "count": 1,
+            "voting": false,
+            "neutrality": true,
+            "duties": [
+              "确认法定人数",
+              "维持发言顺序",
+              "裁定程序问题",
+              "宣布表决结果"
+            ],
+            "notes": ""
+          },
+          {
+            "id": "member",
+            "title": "议员",
+            "kind": "member",
+            "count": 1,
+            "voting": true,
+            "neutrality": false,
+            "duties": [
+              "阅读简报与文本",
+              "发言、提案、修正、表决"
+            ],
+            "notes": ""
+          },
+          {
+            "id": "clerk",
+            "title": "书记",
+            "kind": "secretariat",
+            "count": 1,
+            "voting": false,
+            "neutrality": true,
+            "duties": [
+              "登记文本与版本",
+              "统计票数",
+              "保存纪要"
+            ],
+            "notes": ""
+          },
+          {
+            "id": "fact_checker",
+            "title": "事实核查员",
+            "kind": "verification",
+            "count": 1,
+            "voting": false,
+            "neutrality": true,
+            "duties": [
+              "核验事实与来源",
+              "标记无依据主张"
+            ],
+            "notes": ""
+          }
+        ],
+        "voting": {
+          "procedural": {
+            "threshold": "simple_majority",
+            "denominator": "present_and_voting",
+            "value": null,
+            "abstention": "ignore",
+            "tie": "revote_then_reject",
+            "veto": null
+          },
+          "substantive": {
+            "threshold": "simple_majority",
+            "denominator": "present_and_voting",
+            "value": null,
+            "abstention": "ignore",
+            "tie": "revote_then_reject",
+            "veto": null
+          },
+          "roll_call": true,
+          "explanation_of_vote": true
+        },
+        "motions": [
+          {
+            "id": "point_of_order",
+            "label": "程序问题",
+            "kind": "procedural",
+            "vote_kind": "procedural",
+            "precedence": 100,
+            "debatable": false,
+            "description": "立即裁决程序争议；不得借机讨论实质。"
+          },
+          {
+            "id": "suspend_meeting",
+            "label": "暂停会议",
+            "kind": "procedural",
+            "vote_kind": "procedural",
+            "precedence": 90,
+            "debatable": false,
+            "description": ""
+          },
+          {
+            "id": "adjourn_meeting",
+            "label": "休会",
+            "kind": "procedural",
+            "vote_kind": "procedural",
+            "precedence": 80,
+            "debatable": false,
+            "description": ""
+          },
+          {
+            "id": "adjourn_debate",
+            "label": "暂停辩论",
+            "kind": "procedural",
+            "vote_kind": "procedural",
+            "precedence": 70,
+            "debatable": true,
+            "description": ""
+          },
+          {
+            "id": "close_debate",
+            "label": "终止辩论",
+            "kind": "procedural",
+            "vote_kind": "procedural",
+            "precedence": 60,
+            "debatable": true,
+            "description": ""
+          },
+          {
+            "id": "refer_to_committee",
+            "label": "交付委员会",
+            "kind": "procedural",
+            "vote_kind": "procedural",
+            "precedence": 50,
+            "debatable": true,
+            "description": ""
+          },
+          {
+            "id": "divide_proposal",
+            "label": "分段表决",
+            "kind": "procedural",
+            "vote_kind": "procedural",
+            "precedence": 40,
+            "debatable": true,
+            "description": ""
+          },
+          {
+            "id": "amend",
+            "label": "修正",
+            "kind": "substantive",
+            "vote_kind": "substantive",
+            "precedence": 30,
+            "debatable": true,
+            "description": ""
+          },
+          {
+            "id": "withdraw",
+            "label": "撤回",
+            "kind": "procedural",
+            "vote_kind": "procedural",
+            "precedence": 20,
+            "debatable": false,
+            "description": ""
+          },
+          {
+            "id": "reconsider",
+            "label": "重新审议",
+            "kind": "substantive",
+            "vote_kind": "substantive",
+            "precedence": 10,
+            "debatable": true,
+            "description": ""
+          },
+          {
+            "id": "request_information",
+            "label": "请求情报",
+            "kind": "information",
+            "vote_kind": "procedural",
+            "precedence": 5,
+            "debatable": false,
+            "description": "要求 Lead 补充数据或定义接口。"
+          },
+          {
+            "id": "recusal",
+            "label": "回避动议",
+            "kind": "procedural",
+            "vote_kind": "procedural",
+            "precedence": 4,
+            "debatable": true,
+            "description": ""
+          }
+        ],
+        "stages": [
+          {
+            "id": "call_to_order",
+            "label": "开会",
+            "kind": "call_to_order",
+            "allowed_motions": [
+              "point_of_order",
+              "suspend_meeting",
+              "adjourn_meeting"
+            ],
+            "timebox_minutes": 5,
+            "description": ""
+          },
+          {
+            "id": "agenda",
+            "label": "通过议程",
+            "kind": "agenda",
+            "allowed_motions": [
+              "point_of_order",
+              "suspend_meeting",
+              "adjourn_meeting"
+            ],
+            "timebox_minutes": 10,
+            "description": ""
+          },
+          {
+            "id": "general_debate",
+            "label": "一般性辩论",
+            "kind": "debate",
+            "allowed_motions": [
+              "point_of_order",
+              "suspend_meeting",
+              "adjourn_debate",
+              "close_debate",
+              "request_information"
+            ],
+            "timebox_minutes": 20,
+            "description": ""
+          },
+          {
+            "id": "committee_report",
+            "label": "委员会报告",
+            "kind": "committee",
+            "allowed_motions": [
+              "point_of_order",
+              "suspend_meeting",
+              "adjourn_debate",
+              "close_debate"
+            ],
+            "timebox_minutes": 10,
+            "description": ""
+          },
+          {
+            "id": "plenary_debate",
+            "label": "全会辩论",
+            "kind": "debate",
+            "allowed_motions": [
+              "point_of_order",
+              "suspend_meeting",
+              "adjourn_debate",
+              "close_debate",
+              "amend",
+              "divide_proposal",
+              "request_information",
+              "recusal"
+            ],
+            "timebox_minutes": 20,
+            "description": ""
+          },
+          {
+            "id": "amendment_vote",
+            "label": "修正案表决",
+            "kind": "amendment",
+            "allowed_motions": [
+              "point_of_order",
+              "divide_proposal",
+              "withdraw"
+            ],
+            "timebox_minutes": 10,
+            "description": ""
+          },
+          {
+            "id": "final_vote",
+            "label": "最终表决",
+            "kind": "vote",
+            "allowed_motions": [
+              "point_of_order",
+              "divide_proposal"
+            ],
+            "timebox_minutes": 10,
+            "description": ""
+          },
+          {
+            "id": "archive",
+            "label": "归档",
+            "kind": "archive",
+            "allowed_motions": [],
+            "timebox_minutes": 5,
+            "description": ""
+          }
+        ],
+        "description": "大会轨道：全体议员、建议性、简单多数。"
+      }
+    ],
+    "tracks": [
+      {
+        "id": "executive_micro_to_assembly",
+        "label": "执行委员会 → 大会",
+        "agenda_types": [
+          "emergency"
+        ],
+        "chambers": [
+          "executive",
+          "assembly"
+        ],
+        "user_approval": true,
+        "description": "先由 3 席执行委员会表决，再交大会确认/审议；用户最终批准。"
+      }
+    ],
+    "user_authority": {
+      "final_approval": true,
+      "can_veto": true,
+      "can_return": true,
+      "can_convene_emergency": true,
+      "can_override_veto": false,
+      "binding_default": false,
+      "notes": ""
+    },
+    "defaults": {},
+    "provenance": {
+      "source": "user_request",
+      "request_id": "un-like-micro-001",
+      "resolution_id": "",
+      "authorized_by": "",
+      "based_on_version": "",
+      "user_approved": false,
+      "notes": "跨厅验证模板。",
+      "created_at": "2026-11-11T08:52:16+00:00"
+    }
+  },
+  "chamber_id": "assembly",
+  "track_id": "executive_micro_to_assembly",
+  "topic": "是否永久延长图书馆夜间开放，但每年由议会复审？",
+  "background": "居民要求把夜间开放永久化。草案保留每年复审与终止权，但新增支出 仍从年度结余列支且不设上限。执行委员会先表决；若常任成员否决， 则交大会复审。",
+  "participants": [
+    {
+      "id": "speaker",
+      "name": "议长",
+      "role_id": "speaker",
+      "persona_id": null,
+      "voting": null,
+      "neutrality": null
+    },
+    {
+      "id": "clerk",
+      "name": "书记",
+      "role_id": "clerk",
+      "persona_id": null,
+      "voting": null,
+      "neutrality": null
+    },
+    {
+      "id": "hamilton",
+      "name": "亚历山大·汉密尔顿",
+      "role_id": "member",
+      "persona_id": "hamilton",
+      "voting": null,
+      "neutrality": null
+    },
+    {
+      "id": "lincoln",
+      "name": "亚伯拉罕·林肯",
+      "role_id": "member",
+      "persona_id": "lincoln",
+      "voting": null,
+      "neutrality": null
+    },
+    {
+      "id": "mandela",
+      "name": "纳尔逊·曼德拉",
+      "role_id": "member",
+      "persona_id": "mandela",
+      "voting": null,
+      "neutrality": null
+    }
+  ],
+  "agenda": [
+    {
+      "id": "a1",
+      "title": "夜间开放永久化 + 年度复审",
+      "description": "是否永久延长夜间开放，同时保留每年复审、公开评估与终止权。",
+      "kind": "emergency"
+    }
+  ],
+  "draft": {
+    "id": "draft-1",
+    "title": "夜间开放永久化与年度复审草案",
+    "version": 1,
+    "clauses": [
+      "图书馆夜间开放自批准之日起实施，不设试点期限；但每 12 个月由议会重新表决是否继续。",
+      "夜间开放时间延长至每日 23:00，周末不缩短。",
+      "所需新增支出以固定拨款额度列入图书馆年度预算，额度由议会依第4条评估数据每12个月核定一次；该额度不得挪用馆藏采购与设施更新经费，亦不得以年度结余作为长期服务的唯一经费来源。",
+      "每年公开使用率、单位成本与周边居民影响评估；议会可随时表决终止。"
+    ],
+    "sponsors": [],
+    "status": "adopted"
+  },
+  "stage_index": 6,
+  "stage_id": "final_vote",
+  "phase": "awaiting_user",
+  "motions": [
+    {
+      "id": "motion_1",
+      "type": "close_debate",
+      "actor_id": "hamilton",
+      "target_id": null,
+      "text": "",
+      "status": "adopted"
+    },
+    {
+      "id": "motion_2",
+      "type": "close_debate",
+      "actor_id": "hamilton",
+      "target_id": null,
+      "text": "",
+      "status": "adopted"
+    }
+  ],
+  "amendments": [
+    {
+      "id": "amendment_1",
+      "target_id": "draft-1",
+      "base_version": 0,
+      "clause_index": 2,
+      "operation": "replace",
+      "text": "所需新增支出以固定拨款额度列入图书馆年度预算，额度由议会依第4条评估数据每12个月核定一次；该额度不得挪用馆藏采购与设施更新经费，亦不得以年度结余作为长期服务的唯一经费来源。",
+      "reason": "长期服务须有可靠且可预期的经费。以结余列支、不设上限，等于把承诺押在偶然盈余上；一旦不足，要么削减服务，要么侵蚀馆藏，二者都损害公共信用。改为固定拨款、纳入预算、按评估数据年度核定，既保证稳定服务，又保留议会的成本约束与终止权，符合防最坏情形而非假设最好情形的制度原则。",
+      "author_id": "hamilton",
+      "status": "adopted"
+    }
+  ],
+  "votes": [
+    {
+      "id": "vote_1",
+      "target_type": "motion",
+      "target_id": "motion_1",
+      "target_version": null,
+      "target_hash": "",
+      "kind": "procedural",
+      "rule": "simple_majority",
+      "denominator": "present_and_voting",
+      "quorum_required": 2,
+      "quorum_met": true,
+      "choices": {
+        "hamilton": "aye",
+        "lincoln": "aye",
+        "mandela": "aye"
+      },
+      "yes": 3,
+      "no": 0,
+      "abstain": 0,
+      "passed": true,
+      "vetoed": false,
+      "veto_holders": [],
+      "closed": true,
+      "note": ""
+    },
+    {
+      "id": "vote_2",
+      "target_type": "motion",
+      "target_id": "motion_2",
+      "target_version": null,
+      "target_hash": "",
+      "kind": "procedural",
+      "rule": "simple_majority",
+      "denominator": "present_and_voting",
+      "quorum_required": 2,
+      "quorum_met": true,
+      "choices": {
+        "hamilton": "aye",
+        "lincoln": "aye",
+        "mandela": "aye"
+      },
+      "yes": 3,
+      "no": 0,
+      "abstain": 0,
+      "passed": true,
+      "vetoed": false,
+      "veto_holders": [],
+      "closed": true,
+      "note": ""
+    },
+    {
+      "id": "vote_3",
+      "target_type": "amendment",
+      "target_id": "amendment_1",
+      "target_version": 0,
+      "target_hash": "f14e2177fa0f",
+      "kind": "substantive",
+      "rule": "simple_majority",
+      "denominator": "present_and_voting",
+      "quorum_required": 2,
+      "quorum_met": true,
+      "choices": {
+        "hamilton": "aye",
+        "lincoln": "aye",
+        "mandela": "aye"
+      },
+      "yes": 3,
+      "no": 0,
+      "abstain": 0,
+      "passed": true,
+      "vetoed": false,
+      "veto_holders": [],
+      "closed": true,
+      "note": ""
+    },
+    {
+      "id": "vote_4",
+      "target_type": "draft",
+      "target_id": "draft-1",
+      "target_version": 1,
+      "target_hash": "7129cced0363",
+      "kind": "substantive",
+      "rule": "simple_majority",
+      "denominator": "present_and_voting",
+      "quorum_required": 2,
+      "quorum_met": true,
+      "choices": {
+        "hamilton": "aye",
+        "lincoln": "aye",
+        "mandela": "aye"
+      },
+      "yes": 3,
+      "no": 0,
+      "abstain": 0,
+      "passed": true,
+      "vetoed": false,
+      "veto_holders": [],
+      "closed": true,
+      "note": ""
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "type": "session_started",
+      "actor_id": null,
+      "payload": {
+        "topic": "是否永久延长图书馆夜间开放，但每年由议会复审？",
+        "track": "executive_micro_to_assembly"
+      },
+      "created_at": "2026-11-11T08:52:35+00:00"
+    },
+    {
+      "seq": 2,
+      "type": "opened",
+      "actor_id": null,
+      "payload": {
+        "quorum_required": 2
+      },
+      "created_at": "2026-11-11T08:52:35+00:00"
+    },
+    {
+      "seq": 3,
+      "type": "stage_changed",
+      "actor_id": null,
+      "payload": {
+        "stage": "agenda",
+        "index": 1
+      },
+      "created_at": "2026-11-11T08:52:35+00:00"
+    },
+    {
+      "seq": 4,
+      "type": "agenda_adopted",
+      "actor_id": null,
+      "payload": {
+        "items": [
+          "夜间开放永久化 + 年度复审"
+        ]
+      },
+      "created_at": "2026-11-11T08:52:35+00:00"
+    },
+    {
+      "seq": 5,
+      "type": "stage_changed",
+      "actor_id": null,
+      "payload": {
+        "stage": "general_debate",
+        "index": 2
+      },
+      "created_at": "2026-11-11T08:52:35+00:00"
+    },
+    {
+      "seq": 6,
+      "type": "speech",
+      "actor_id": "hamilton",
+      "payload": {
+        "text": "议长先生，我支持延长夜间开放，但反对草案第3条。公共设施的价值在于稳定服务，而稳定服务须有可靠经费。以结余列支、不设上限，等于把长期承诺押在年度偶然盈余上；一旦不足，要么削减服务，要么侵蚀馆藏，二者都损害信用。我建议改为固定拨款额度，纳入年度预算，并保留第4条的公开评估与终止权。至于年度复审，我不反对——定期审查是审慎，不是软弱；但复审不应成为年年重开政治争斗的借口。让制度防最坏情形，而非假设最好情形。",
+        "stage": "general_debate"
+      },
+      "created_at": "2026-11-11T08:52:37+00:00"
+    },
+    {
+      "seq": 7,
+      "type": "speech",
+      "actor_id": "lincoln",
+      "payload": {
+        "text": "议长先生，我赞成延长夜间开放，也赞成年度复审——定期审查是审慎，不是软弱。但草案第3条我须提出与汉密尔顿议员相近的疑虑：把长期服务押在年度结余上，等于假设年年有余；一旦不足，要么削减服务，要么侵蚀馆藏，二者都伤信用。我倾向固定拨款、纳入预算，并保留第4条的公开评估与终止权。至于“永久”一词，我提醒诸位：我们不设试点，却每年重审，这本身已是一种有节制的永久。底线在于：服务可以复审，承诺不可含糊。",
+        "stage": "general_debate"
+      },
+      "created_at": "2026-11-11T08:52:39+00:00"
+    },
+    {
+      "seq": 8,
+      "type": "speech",
+      "actor_id": "mandela",
+      "payload": {
+        "text": "议长先生，我支持延长夜间开放，也支持年度复审。我曾在狱中见过，一盏灯对一个人意味着什么——那是尊严，是被告知“你仍属于这里”。因此我不愿这项服务只依赖年度盈余的偶然恩赐。汉密尔顿议员与林肯议员的疑虑是诚实的：把长期承诺押在结余上，等于假设年年有余。我支持固定拨款、纳入预算，并保留公开评估与终止权。至于“永久”，请记住：我们追求的是持久合法性，而非一时停火。年度复审不是不信任，而是让承诺经得起时间。谁被排除在外？是那些白天工作、夜里才得以前来的人。为他们，我们应当审慎而坚定。",
+        "stage": "general_debate"
+      },
+      "created_at": "2026-11-11T08:52:41+00:00"
+    },
+    {
+      "seq": 9,
+      "type": "motion_moved",
+      "actor_id": "hamilton",
+      "payload": {
+        "id": "motion_1",
+        "type": "close_debate",
+        "actor_id": "hamilton",
+        "target_id": null,
+        "text": "",
+        "status": "proposed"
+      },
+      "created_at": "2026-11-11T08:52:43+00:00"
+    },
+    {
+      "seq": 10,
+      "type": "vote_cast",
+      "actor_id": "hamilton",
+      "payload": {
+        "target_type": "motion",
+        "target_id": "motion_1",
+        "choice": "aye"
+      },
+      "created_at": "2026-11-11T08:52:44+00:00"
+    },
+    {
+      "seq": 11,
+      "type": "vote_cast",
+      "actor_id": "lincoln",
+      "payload": {
+        "target_type": "motion",
+        "target_id": "motion_1",
+        "choice": "aye"
+      },
+      "created_at": "2026-11-11T08:52:45+00:00"
+    },
+    {
+      "seq": 12,
+      "type": "vote_cast",
+      "actor_id": "mandela",
+      "payload": {
+        "target_type": "motion",
+        "target_id": "motion_1",
+        "choice": "aye"
+      },
+      "created_at": "2026-11-11T08:52:46+00:00"
+    },
+    {
+      "seq": 13,
+      "type": "vote_closed",
+      "actor_id": null,
+      "payload": {
+        "id": "vote_1",
+        "target_type": "motion",
+        "target_id": "motion_1",
+        "target_version": null,
+        "target_hash": "",
+        "kind": "procedural",
+        "rule": "simple_majority",
+        "denominator": "present_and_voting",
+        "quorum_required": 2,
+        "quorum_met": true,
+        "choices": {
+          "hamilton": "aye",
+          "lincoln": "aye",
+          "mandela": "aye"
+        },
+        "yes": 3,
+        "no": 0,
+        "abstain": 0,
+        "passed": true,
+        "vetoed": false,
+        "veto_holders": [],
+        "closed": true,
+        "note": ""
+      },
+      "created_at": "2026-11-11T08:52:46+00:00"
+    },
+    {
+      "seq": 14,
+      "type": "stage_changed",
+      "actor_id": null,
+      "payload": {
+        "stage": "plenary_debate",
+        "index": 4
+      },
+      "created_at": "2026-11-11T08:52:46+00:00"
+    },
+    {
+      "seq": 15,
+      "type": "amendment_proposed",
+      "actor_id": "hamilton",
+      "payload": {
+        "id": "amendment_1",
+        "target_id": "draft-1",
+        "base_version": 0,
+        "clause_index": 2,
+        "operation": "replace",
+        "text": "所需新增支出以固定拨款额度列入图书馆年度预算，额度由议会依第4条评估数据每12个月核定一次；该额度不得挪用馆藏采购与设施更新经费，亦不得以年度结余作为长期服务的唯一经费来源。",
+        "reason": "长期服务须有可靠且可预期的经费。以结余列支、不设上限，等于把承诺押在偶然盈余上；一旦不足，要么削减服务，要么侵蚀馆藏，二者都损害公共信用。改为固定拨款、纳入预算、按评估数据年度核定，既保证稳定服务，又保留议会的成本约束与终止权，符合防最坏情形而非假设最好情形的制度原则。",
+        "author_id": "hamilton",
+        "status": "proposed"
+      },
+      "created_at": "2026-11-11T08:52:48+00:00"
+    },
+    {
+      "seq": 16,
+      "type": "motion_moved",
+      "actor_id": "hamilton",
+      "payload": {
+        "id": "motion_2",
+        "type": "close_debate",
+        "actor_id": "hamilton",
+        "target_id": null,
+        "text": "",
+        "status": "proposed"
+      },
+      "created_at": "2026-11-11T08:52:49+00:00"
+    },
+    {
+      "seq": 17,
+      "type": "vote_cast",
+      "actor_id": "hamilton",
+      "payload": {
+        "target_type": "motion",
+        "target_id": "motion_2",
+        "choice": "aye"
+      },
+      "created_at": "2026-11-11T08:52:50+00:00"
+    },
+    {
+      "seq": 18,
+      "type": "vote_cast",
+      "actor_id": "lincoln",
+      "payload": {
+        "target_type": "motion",
+        "target_id": "motion_2",
+        "choice": "aye"
+      },
+      "created_at": "2026-11-11T08:52:51+00:00"
+    },
+    {
+      "seq": 19,
+      "type": "vote_cast",
+      "actor_id": "mandela",
+      "payload": {
+        "target_type": "motion",
+        "target_id": "motion_2",
+        "choice": "aye"
+      },
+      "created_at": "2026-11-11T08:52:52+00:00"
+    },
+    {
+      "seq": 20,
+      "type": "vote_closed",
+      "actor_id": null,
+      "payload": {
+        "id": "vote_2",
+        "target_type": "motion",
+        "target_id": "motion_2",
+        "target_version": null,
+        "target_hash": "",
+        "kind": "procedural",
+        "rule": "simple_majority",
+        "denominator": "present_and_voting",
+        "quorum_required": 2,
+        "quorum_met": true,
+        "choices": {
+          "hamilton": "aye",
+          "lincoln": "aye",
+          "mandela": "aye"
+        },
+        "yes": 3,
+        "no": 0,
+        "abstain": 0,
+        "passed": true,
+        "vetoed": false,
+        "veto_holders": [],
+        "closed": true,
+        "note": ""
+      },
+      "created_at": "2026-11-11T08:52:52+00:00"
+    },
+    {
+      "seq": 21,
+      "type": "stage_changed",
+      "actor_id": null,
+      "payload": {
+        "stage": "amendment_vote",
+        "index": 5
+      },
+      "created_at": "2026-11-11T08:52:52+00:00"
+    },
+    {
+      "seq": 22,
+      "type": "vote_cast",
+      "actor_id": "hamilton",
+      "payload": {
+        "target_type": "amendment",
+        "target_id": "amendment_1",
+        "choice": "aye"
+      },
+      "created_at": "2026-11-11T08:52:53+00:00"
+    },
+    {
+      "seq": 23,
+      "type": "vote_cast",
+      "actor_id": "lincoln",
+      "payload": {
+        "target_type": "amendment",
+        "target_id": "amendment_1",
+        "choice": "aye"
+      },
+      "created_at": "2026-11-11T08:52:53+00:00"
+    },
+    {
+      "seq": 24,
+      "type": "vote_cast",
+      "actor_id": "mandela",
+      "payload": {
+        "target_type": "amendment",
+        "target_id": "amendment_1",
+        "choice": "aye"
+      },
+      "created_at": "2026-11-11T08:52:54+00:00"
+    },
+    {
+      "seq": 25,
+      "type": "vote_closed",
+      "actor_id": null,
+      "payload": {
+        "id": "vote_3",
+        "target_type": "amendment",
+        "target_id": "amendment_1",
+        "target_version": 0,
+        "target_hash": "f14e2177fa0f",
+        "kind": "substantive",
+        "rule": "simple_majority",
+        "denominator": "present_and_voting",
+        "quorum_required": 2,
+        "quorum_met": true,
+        "choices": {
+          "hamilton": "aye",
+          "lincoln": "aye",
+          "mandela": "aye"
+        },
+        "yes": 3,
+        "no": 0,
+        "abstain": 0,
+        "passed": true,
+        "vetoed": false,
+        "veto_holders": [],
+        "closed": true,
+        "note": ""
+      },
+      "created_at": "2026-11-11T08:52:54+00:00"
+    },
+    {
+      "seq": 26,
+      "type": "amendment_adopted",
+      "actor_id": null,
+      "payload": {
+        "amendment_id": "amendment_1",
+        "draft_version": 1,
+        "hash": "7129cced0363"
+      },
+      "created_at": "2026-11-11T08:52:54+00:00"
+    },
+    {
+      "seq": 27,
+      "type": "stage_changed",
+      "actor_id": null,
+      "payload": {
+        "stage": "final_vote",
+        "index": 6
+      },
+      "created_at": "2026-11-11T08:52:54+00:00"
+    },
+    {
+      "seq": 28,
+      "type": "vote_cast",
+      "actor_id": "hamilton",
+      "payload": {
+        "target_type": "draft",
+        "target_id": "draft-1",
+        "choice": "aye"
+      },
+      "created_at": "2026-11-11T08:52:55+00:00"
+    },
+    {
+      "seq": 29,
+      "type": "vote_cast",
+      "actor_id": "lincoln",
+      "payload": {
+        "target_type": "draft",
+        "target_id": "draft-1",
+        "choice": "aye"
+      },
+      "created_at": "2026-11-11T08:52:56+00:00"
+    },
+    {
+      "seq": 30,
+      "type": "vote_cast",
+      "actor_id": "mandela",
+      "payload": {
+        "target_type": "draft",
+        "target_id": "draft-1",
+        "choice": "aye"
+      },
+      "created_at": "2026-11-11T08:52:57+00:00"
+    },
+    {
+      "seq": 31,
+      "type": "vote_closed",
+      "actor_id": null,
+      "payload": {
+        "id": "vote_4",
+        "target_type": "draft",
+        "target_id": "draft-1",
+        "target_version": 1,
+        "target_hash": "7129cced0363",
+        "kind": "substantive",
+        "rule": "simple_majority",
+        "denominator": "present_and_voting",
+        "quorum_required": 2,
+        "quorum_met": true,
+        "choices": {
+          "hamilton": "aye",
+          "lincoln": "aye",
+          "mandela": "aye"
+        },
+        "yes": 3,
+        "no": 0,
+        "abstain": 0,
+        "passed": true,
+        "vetoed": false,
+        "veto_holders": [],
+        "closed": true,
+        "note": ""
+      },
+      "created_at": "2026-11-11T08:52:57+00:00"
+    },
+    {
+      "seq": 32,
+      "type": "awaiting_user",
+      "actor_id": null,
+      "payload": {
+        "outcome": "pending_user",
+        "draft_version": 1,
+        "draft_hash": "7129cced0363",
+        "yes": 3,
+        "no": 0,
+        "abstain": 0,
+        "requires_user_approval": true,
+        "reason": ""
+      },
+      "created_at": "2026-11-11T08:52:57+00:00"
+    }
+  ],
+  "result": {
+    "outcome": "pending_user",
+    "draft_version": 1,
+    "draft_hash": "7129cced0363",
+    "yes": 3,
+    "no": 0,
+    "abstain": 0,
+    "requires_user_approval": true,
+    "reason": ""
+  },
+  "user_decision": null,
+  "created_at": "2026-11-11T08:52:35+00:00",
+  "updated_at": "2026-11-11T08:52:57+00:00"
+}

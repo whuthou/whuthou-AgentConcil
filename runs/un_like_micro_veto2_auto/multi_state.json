@@ -1,0 +1,42 @@
+{
+  "session_id": "un-like-micro-veto-002",
+  "track_id": "executive_micro_to_assembly",
+  "topic": "是否永久延长图书馆夜间开放，但每年由议会复审？",
+  "draft_version": 1,
+  "draft_hash": "7129cced0363",
+  "phase": "awaiting_user",
+  "outcome": "pending_user",
+  "chamber_runs": [
+    {
+      "chamber_id": "executive",
+      "phase": "awaiting_user",
+      "outcome": "pending_user",
+      "draft_version": 0,
+      "draft_hash": "f14e2177fa0f",
+      "yes": 3,
+      "no": 0,
+      "abstain": 0,
+      "vetoed": false,
+      "veto_holders": [],
+      "minutes_path": "runs\\un_like_micro_veto2_auto\\executive\\meeting\\minutes.md"
+    },
+    {
+      "chamber_id": "assembly",
+      "phase": "awaiting_user",
+      "outcome": "pending_user",
+      "draft_version": 1,
+      "draft_hash": "7129cced0363",
+      "yes": 3,
+      "no": 0,
+      "abstain": 0,
+      "vetoed": false,
+      "veto_holders": [],
+      "minutes_path": "runs\\un_like_micro_veto2_auto\\assembly\\meeting\\minutes.md"
+    }
+  ],
+  "veto_review": false,
+  "veto_holders": [],
+  "user_decision": null,
+  "created_at": "2026-11-11T08:52:20+00:00",
+  "updated_at": "2026-11-11T08:52:57+00:00"
+}
