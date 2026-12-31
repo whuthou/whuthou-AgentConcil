@@ -1,0 +1,16 @@
+{
+  "run_id": "minimal_meta_scripted_ui",
+  "kind": "single",
+  "scenario": "D:\\项目\\Council\\council\\plugins\\scenario-official\\scenarios\\minimal_meta_demo.yaml",
+  "parliament": "D:\\项目\\Council\\parliaments\\minimal_meta.yaml",
+  "out": "D:\\项目\\Council\\runs\\minimal_meta_scripted_ui",
+  "backend": "scripted",
+  "model": "deepseek-chat",
+  "tally_policy": "default",
+  "renderer": "markdown",
+  "max_steps": 80,
+  "created_at": "2026-12-15T09:43:07+00:00",
+  "topic": "优化议会结构：是否增设事实核查员并约束结构变更？",
+  "draft_source": "template",
+  "brief": null
+}

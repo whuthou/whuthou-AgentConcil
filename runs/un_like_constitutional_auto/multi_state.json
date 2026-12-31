@@ -1,0 +1,42 @@
+{
+  "session_id": "un-like-constitutional-micro-001",
+  "track_id": "assembly_to_constitutional_micro",
+  "topic": "是否将议会表决记录与修正案文本在 7 日内公开？",
+  "draft_version": 2,
+  "draft_hash": "05933e7a7736",
+  "phase": "awaiting_user",
+  "outcome": "pending_user",
+  "chamber_runs": [
+    {
+      "chamber_id": "assembly",
+      "phase": "awaiting_user",
+      "outcome": "pending_user",
+      "draft_version": 1,
+      "draft_hash": "6e4797002d92",
+      "yes": 3,
+      "no": 0,
+      "abstain": 0,
+      "vetoed": false,
+      "veto_holders": [],
+      "minutes_path": "runs\\un_like_constitutional_auto\\assembly\\meeting\\minutes.md"
+    },
+    {
+      "chamber_id": "constitutional",
+      "phase": "awaiting_user",
+      "outcome": "pending_user",
+      "draft_version": 2,
+      "draft_hash": "05933e7a7736",
+      "yes": 3,
+      "no": 0,
+      "abstain": 0,
+      "vetoed": false,
+      "veto_holders": [],
+      "minutes_path": "runs\\un_like_constitutional_auto\\constitutional\\meeting\\minutes.md"
+    }
+  ],
+  "veto_review": false,
+  "veto_holders": [],
+  "user_decision": null,
+  "created_at": "2026-11-11T07:16:31+00:00",
+  "updated_at": "2026-11-11T07:17:08+00:00"
+}

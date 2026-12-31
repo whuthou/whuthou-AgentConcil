@@ -1,0 +1,254 @@
+id: minimal-meta-001
+name: 最小元议程议会
+version: '0.2'
+description: 最小议会讨论自身结构；结构变更须经用户批准，不能自动生效。
+chambers:
+- id: plenary
+  name: 全体会议
+  kind: plenary
+  seats:
+    mode: all_members
+    total: null
+    permanent: 0
+    elected: 0
+    observers: 0
+    selection: assignment
+    permanent_members: []
+    notes: 所有议员；适合大会轨道
+  quorum: 0.5
+  roles:
+  - id: speaker
+    title: 议长
+    kind: presiding
+    count: 1
+    voting: false
+    neutrality: true
+    duties:
+    - 确认法定人数
+    - 维持发言顺序
+    - 裁定程序问题
+    - 宣布表决结果
+    notes: ''
+  - id: member
+    title: 议员
+    kind: member
+    count: 1
+    voting: true
+    neutrality: false
+    duties:
+    - 阅读简报与文本
+    - 发言、提案、修正、表决
+    notes: ''
+  - id: clerk
+    title: 书记
+    kind: secretariat
+    count: 1
+    voting: false
+    neutrality: true
+    duties:
+    - 登记文本与版本
+    - 统计票数
+    - 保存纪要
+    notes: ''
+  - id: fact_checker
+    title: 事实核查员
+    kind: verification
+    count: 1
+    voting: false
+    neutrality: true
+    duties:
+    - 核查事实
+    - 标注证据缺口
+    notes: ''
+  voting:
+    procedural:
+      threshold: simple_majority
+      denominator: present_and_voting
+      value: null
+      abstention: ignore
+      tie: revote_then_reject
+      veto: null
+    substantive:
+      threshold: simple_majority
+      denominator: present_and_voting
+      value: null
+      abstention: ignore
+      tie: revote_then_reject
+      veto: null
+    roll_call: true
+    explanation_of_vote: true
+  motions:
+  - id: point_of_order
+    label: 程序问题
+    kind: procedural
+    vote_kind: procedural
+    precedence: 100
+    debatable: false
+    description: 立即裁决程序争议；不得借机讨论实质。
+  - id: suspend_meeting
+    label: 暂停会议
+    kind: procedural
+    vote_kind: procedural
+    precedence: 90
+    debatable: false
+    description: ''
+  - id: adjourn_meeting
+    label: 休会
+    kind: procedural
+    vote_kind: procedural
+    precedence: 80
+    debatable: false
+    description: ''
+  - id: adjourn_debate
+    label: 暂停辩论
+    kind: procedural
+    vote_kind: procedural
+    precedence: 70
+    debatable: true
+    description: ''
+  - id: close_debate
+    label: 终止辩论
+    kind: procedural
+    vote_kind: procedural
+    precedence: 60
+    debatable: true
+    description: ''
+  - id: divide_proposal
+    label: 分段表决
+    kind: procedural
+    vote_kind: procedural
+    precedence: 40
+    debatable: true
+    description: ''
+  - id: amend
+    label: 修正
+    kind: substantive
+    vote_kind: substantive
+    precedence: 30
+    debatable: true
+    description: ''
+  - id: withdraw
+    label: 撤回
+    kind: procedural
+    vote_kind: procedural
+    precedence: 20
+    debatable: false
+    description: ''
+  - id: reconsider
+    label: 重新审议
+    kind: substantive
+    vote_kind: substantive
+    precedence: 10
+    debatable: true
+    description: ''
+  - id: request_information
+    label: 请求情报
+    kind: information
+    vote_kind: procedural
+    precedence: 5
+    debatable: false
+    description: 要求 Lead 补充数据或定义接口。
+  - id: recusal
+    label: 回避动议
+    kind: procedural
+    vote_kind: procedural
+    precedence: 4
+    debatable: true
+    description: ''
+  stages:
+  - id: call_to_order
+    label: 开会
+    kind: call_to_order
+    allowed_motions:
+    - point_of_order
+    - suspend_meeting
+    - adjourn_meeting
+    timebox_minutes: 5
+    description: ''
+  - id: agenda
+    label: 通过议程
+    kind: agenda
+    allowed_motions:
+    - point_of_order
+    - suspend_meeting
+    - adjourn_meeting
+    timebox_minutes: 10
+    description: ''
+  - id: general_debate
+    label: 一般性辩论
+    kind: debate
+    allowed_motions:
+    - point_of_order
+    - suspend_meeting
+    - adjourn_debate
+    - close_debate
+    - request_information
+    timebox_minutes: 20
+    description: ''
+  - id: plenary_debate
+    label: 全会辩论
+    kind: debate
+    allowed_motions:
+    - point_of_order
+    - suspend_meeting
+    - adjourn_debate
+    - close_debate
+    - amend
+    - divide_proposal
+    - request_information
+    - recusal
+    timebox_minutes: 20
+    description: ''
+  - id: amendment_vote
+    label: 修正案表决
+    kind: amendment
+    allowed_motions:
+    - point_of_order
+    - divide_proposal
+    - withdraw
+    timebox_minutes: 10
+    description: ''
+  - id: final_vote
+    label: 最终表决
+    kind: vote
+    allowed_motions:
+    - point_of_order
+    - divide_proposal
+    timebox_minutes: 10
+    description: ''
+  - id: archive
+    label: 归档
+    kind: archive
+    allowed_motions: []
+    timebox_minutes: 5
+    description: ''
+  description: 最小可用议会：一个全体会议，简单多数。
+tracks:
+- id: minimal_meta
+  label: 最小元议程
+  agenda_types:
+  - meta
+  chambers:
+  - plenary
+  user_approval: true
+  description: 最小议会讨论自身结构；结果必须经用户批准，不能自动生效。
+user_authority:
+  final_approval: true
+  can_veto: true
+  can_return: true
+  can_convene_emergency: true
+  can_override_veto: false
+  binding_default: false
+  notes: ''
+defaults: {}
+provenance:
+  source: parliament_resolution
+  request_id: struct-minimal-meta-001-001
+  resolution_id: struct-minimal-meta-001-001
+  authorized_by: user
+  based_on_version: '0.1'
+  user_approved: true
+  notes: '模式二最小元议程试点。
+
+    由结构决议 struct-minimal-meta-001-001 生成：增设中立事实核查员并保留用户最终批准权'
+  created_at: '2026-12-15T09:43:21+00:00'

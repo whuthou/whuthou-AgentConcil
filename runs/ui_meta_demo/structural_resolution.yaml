@@ -1,0 +1,18 @@
+resolution_id: struct-minimal-meta-001-v1
+title: 试点评估、结构变更审批与版本回滚机制决议
+changes:
+- target: userAuthority.finalApproval
+  operation: assert
+  value: true
+  rationale: 草案第2条要求任何涉及席位、门槛、角色或轨道的结构变更须在实施前经用户批准；表决结果亦标记 requires_user_approval=true。
+draft_version: 1
+draft_hash: c34556ea7607
+votes:
+  aye: 3
+  nay: 0
+  abstain: 0
+dissent: []
+requires_user_approval: true
+source_session: minimal-meta-001
+notes: 草案第1条（试点评估报告、未达门槛自动退出、续办重新表决）与第3条（保留旧配置版本、支持回滚、变更记录写入纪要）属于程序性要求，允许的 target/operation
+  中无对应结构项，故未编造结构变更；仅以 userAuthority.finalApproval 断言固化用户最终批准权。draft_version=1, draft_hash=c34556ea7607。

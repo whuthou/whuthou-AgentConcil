@@ -1,0 +1,31 @@
+resolution_id: struct-minimal-meta-001-001
+title: 增设中立事实核查员并保留用户最终批准权
+changes:
+- target: chamber.roles
+  operation: add
+  value:
+    id: fact_checker
+    title: 事实核查员
+    kind: verification
+    count: 1
+    voting: false
+    neutrality: true
+    duties:
+    - 核查事实
+    - 标注证据缺口
+  rationale: 最终草案第2条要求议会增设一名中立事实核查员，由书记处任命，不参与表决，只负责核查事实与标注证据缺口。
+- target: userAuthority.finalApproval
+  operation: assert
+  value: true
+  rationale: 最终草案第3条要求任何涉及席位、门槛、角色或轨道的结构变更须在实施前提供结构与 diff 并经用户批准；表决结果亦标记 requires_user_approval=true。
+draft_version: 1
+draft_hash: 2067c6237ab0
+votes:
+  aye: 3
+  nay: 0
+  abstain: 0
+dissent: []
+requires_user_approval: true
+source_session: minimal-meta-001
+notes: 草案第1条（试点评估与自动退出）与第4条（版本保留、回滚与纪要记录）未对应允许的 target/operation，故未编造结构变更；第3条的用户批准要求已通过
+  userAuthority.finalApproval 断言体现。

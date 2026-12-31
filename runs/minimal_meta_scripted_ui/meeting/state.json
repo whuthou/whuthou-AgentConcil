@@ -1,0 +1,986 @@
+{
+  "session_id": "minimal-meta-001",
+  "parliament": {
+    "id": "minimal-meta-001",
+    "name": "最小元议程议会",
+    "version": "0.1",
+    "description": "最小议会讨论自身结构；结构变更须经用户批准，不能自动生效。",
+    "chambers": [
+      {
+        "id": "plenary",
+        "name": "全体会议",
+        "kind": "plenary",
+        "seats": {
+          "mode": "all_members",
+          "total": null,
+          "permanent": 0,
+          "elected": 0,
+          "observers": 0,
+          "selection": "assignment",
+          "permanent_members": [],
+          "notes": "所有议员；适合大会轨道"
+        },
+        "quorum": 0.5,
+        "roles": [
+          {
+            "id": "speaker",
+            "title": "议长",
+            "kind": "presiding",
+            "count": 1,
+            "voting": false,
+            "neutrality": true,
+            "duties": [
+              "确认法定人数",
+              "维持发言顺序",
+              "裁定程序问题",
+              "宣布表决结果"
+            ],
+            "notes": ""
+          },
+          {
+            "id": "member",
+            "title": "议员",
+            "kind": "member",
+            "count": 1,
+            "voting": true,
+            "neutrality": false,
+            "duties": [
+              "阅读简报与文本",
+              "发言、提案、修正、表决"
+            ],
+            "notes": ""
+          },
+          {
+            "id": "clerk",
+            "title": "书记",
+            "kind": "secretariat",
+            "count": 1,
+            "voting": false,
+            "neutrality": true,
+            "duties": [
+              "登记文本与版本",
+              "统计票数",
+              "保存纪要"
+            ],
+            "notes": ""
+          }
+        ],
+        "voting": {
+          "procedural": {
+            "threshold": "simple_majority",
+            "denominator": "present_and_voting",
+            "value": null,
+            "abstention": "ignore",
+            "tie": "revote_then_reject",
+            "veto": null
+          },
+          "substantive": {
+            "threshold": "simple_majority",
+            "denominator": "present_and_voting",
+            "value": null,
+            "abstention": "ignore",
+            "tie": "revote_then_reject",
+            "veto": null
+          },
+          "roll_call": true,
+          "explanation_of_vote": true
+        },
+        "motions": [
+          {
+            "id": "point_of_order",
+            "label": "程序问题",
+            "kind": "procedural",
+            "vote_kind": "procedural",
+            "precedence": 100,
+            "debatable": false,
+            "description": "立即裁决程序争议；不得借机讨论实质。"
+          },
+          {
+            "id": "suspend_meeting",
+            "label": "暂停会议",
+            "kind": "procedural",
+            "vote_kind": "procedural",
+            "precedence": 90,
+            "debatable": false,
+            "description": ""
+          },
+          {
+            "id": "adjourn_meeting",
+            "label": "休会",
+            "kind": "procedural",
+            "vote_kind": "procedural",
+            "precedence": 80,
+            "debatable": false,
+            "description": ""
+          },
+          {
+            "id": "adjourn_debate",
+            "label": "暂停辩论",
+            "kind": "procedural",
+            "vote_kind": "procedural",
+            "precedence": 70,
+            "debatable": true,
+            "description": ""
+          },
+          {
+            "id": "close_debate",
+            "label": "终止辩论",
+            "kind": "procedural",
+            "vote_kind": "procedural",
+            "precedence": 60,
+            "debatable": true,
+            "description": ""
+          },
+          {
+            "id": "divide_proposal",
+            "label": "分段表决",
+            "kind": "procedural",
+            "vote_kind": "procedural",
+            "precedence": 40,
+            "debatable": true,
+            "description": ""
+          },
+          {
+            "id": "amend",
+            "label": "修正",
+            "kind": "substantive",
+            "vote_kind": "substantive",
+            "precedence": 30,
+            "debatable": true,
+            "description": ""
+          },
+          {
+            "id": "withdraw",
+            "label": "撤回",
+            "kind": "procedural",
+            "vote_kind": "procedural",
+            "precedence": 20,
+            "debatable": false,
+            "description": ""
+          },
+          {
+            "id": "reconsider",
+            "label": "重新审议",
+            "kind": "substantive",
+            "vote_kind": "substantive",
+            "precedence": 10,
+            "debatable": true,
+            "description": ""
+          },
+          {
+            "id": "request_information",
+            "label": "请求情报",
+            "kind": "information",
+            "vote_kind": "procedural",
+            "precedence": 5,
+            "debatable": false,
+            "description": "要求 Lead 补充数据或定义接口。"
+          },
+          {
+            "id": "recusal",
+            "label": "回避动议",
+            "kind": "procedural",
+            "vote_kind": "procedural",
+            "precedence": 4,
+            "debatable": true,
+            "description": ""
+          }
+        ],
+        "stages": [
+          {
+            "id": "call_to_order",
+            "label": "开会",
+            "kind": "call_to_order",
+            "allowed_motions": [
+              "point_of_order",
+              "suspend_meeting",
+              "adjourn_meeting"
+            ],
+            "timebox_minutes": 5,
+            "description": ""
+          },
+          {
+            "id": "agenda",
+            "label": "通过议程",
+            "kind": "agenda",
+            "allowed_motions": [
+              "point_of_order",
+              "suspend_meeting",
+              "adjourn_meeting"
+            ],
+            "timebox_minutes": 10,
+            "description": ""
+          },
+          {
+            "id": "general_debate",
+            "label": "一般性辩论",
+            "kind": "debate",
+            "allowed_motions": [
+              "point_of_order",
+              "suspend_meeting",
+              "adjourn_debate",
+              "close_debate",
+              "request_information"
+            ],
+            "timebox_minutes": 20,
+            "description": ""
+          },
+          {
+            "id": "plenary_debate",
+            "label": "全会辩论",
+            "kind": "debate",
+            "allowed_motions": [
+              "point_of_order",
+              "suspend_meeting",
+              "adjourn_debate",
+              "close_debate",
+              "amend",
+              "divide_proposal",
+              "request_information",
+              "recusal"
+            ],
+            "timebox_minutes": 20,
+            "description": ""
+          },
+          {
+            "id": "amendment_vote",
+            "label": "修正案表决",
+            "kind": "amendment",
+            "allowed_motions": [
+              "point_of_order",
+              "divide_proposal",
+              "withdraw"
+            ],
+            "timebox_minutes": 10,
+            "description": ""
+          },
+          {
+            "id": "final_vote",
+            "label": "最终表决",
+            "kind": "vote",
+            "allowed_motions": [
+              "point_of_order",
+              "divide_proposal"
+            ],
+            "timebox_minutes": 10,
+            "description": ""
+          },
+          {
+            "id": "archive",
+            "label": "归档",
+            "kind": "archive",
+            "allowed_motions": [],
+            "timebox_minutes": 5,
+            "description": ""
+          }
+        ],
+        "description": "最小可用议会：一个全体会议，简单多数。"
+      }
+    ],
+    "tracks": [
+      {
+        "id": "minimal_meta",
+        "label": "最小元议程",
+        "agenda_types": [
+          "meta"
+        ],
+        "chambers": [
+          "plenary"
+        ],
+        "user_approval": true,
+        "description": "最小议会讨论自身结构；结果必须经用户批准，不能自动生效。"
+      }
+    ],
+    "user_authority": {
+      "final_approval": true,
+      "can_veto": true,
+      "can_return": true,
+      "can_convene_emergency": true,
+      "can_override_veto": false,
+      "binding_default": false,
+      "notes": ""
+    },
+    "defaults": {},
+    "provenance": {
+      "source": "user_request",
+      "request_id": "minimal-meta-001",
+      "resolution_id": "",
+      "authorized_by": "",
+      "based_on_version": "",
+      "user_approved": false,
+      "notes": "模式二最小元议程试点。",
+      "created_at": "2026-12-11T11:14:38+00:00"
+    }
+  },
+  "chamber_id": "plenary",
+  "track_id": "minimal_meta",
+  "topic": "优化议会结构：是否增设事实核查员并约束结构变更？",
+  "background": "当前最小议会由议长、书记和三名议员组成，简单多数、用户最终批准。 本议题讨论：是否在议会中增设一名中立事实核查员，要求结构变更先出 diff、 经用户批准，并保留旧配置以便回滚。",
+  "participants": [
+    {
+      "id": "speaker",
+      "name": "议长",
+      "role_id": "speaker",
+      "persona_id": null,
+      "voting": null,
+      "neutrality": null
+    },
+    {
+      "id": "clerk",
+      "name": "书记",
+      "role_id": "clerk",
+      "persona_id": null,
+      "voting": null,
+      "neutrality": null
+    },
+    {
+      "id": "hamilton",
+      "name": "亚历山大·汉密尔顿",
+      "role_id": "member",
+      "persona_id": "hamilton",
+      "voting": null,
+      "neutrality": null
+    },
+    {
+      "id": "lincoln",
+      "name": "亚伯拉罕·林肯",
+      "role_id": "member",
+      "persona_id": "lincoln",
+      "voting": null,
+      "neutrality": null
+    },
+    {
+      "id": "mandela",
+      "name": "纳尔逊·曼德拉",
+      "role_id": "member",
+      "persona_id": "mandela",
+      "voting": null,
+      "neutrality": null
+    }
+  ],
+  "agenda": [
+    {
+      "id": "a1",
+      "title": "议会结构优化",
+      "description": "是否为议会增设事实核查员，并建立结构变更的 diff、用户批准与回滚机制。",
+      "kind": "meta"
+    }
+  ],
+  "draft": {
+    "id": "draft-1",
+    "title": "议会结构优化草案",
+    "version": 1,
+    "clauses": [
+      "试点结束前提交公开评估报告；未达门槛则自动退出；续办须重新表决。",
+      "议会增设一名中立事实核查员，由书记处任命，不参与表决，只负责核查事实与标注证据缺口。",
+      "任何涉及席位、门槛、角色或轨道的结构变更，须在实施前提供结构与 diff，并经用户批准。",
+      "每次结构变更保留旧配置版本，支持回滚；变更记录写入纪要。"
+    ],
+    "sponsors": [],
+    "status": "adopted"
+  },
+  "stage_index": 5,
+  "stage_id": "final_vote",
+  "phase": "completed",
+  "motions": [
+    {
+      "id": "motion_1",
+      "type": "close_debate",
+      "actor_id": "hamilton",
+      "target_id": null,
+      "text": "",
+      "status": "adopted"
+    },
+    {
+      "id": "motion_2",
+      "type": "close_debate",
+      "actor_id": "hamilton",
+      "target_id": null,
+      "text": "",
+      "status": "adopted"
+    }
+  ],
+  "amendments": [
+    {
+      "id": "amendment_1",
+      "target_id": "draft-1",
+      "base_version": 0,
+      "clause_index": 0,
+      "operation": "replace",
+      "text": "试点结束前提交公开评估报告；未达门槛则自动退出；续办须重新表决。",
+      "reason": "增加可核验的退出条件。",
+      "author_id": "hamilton",
+      "status": "adopted"
+    }
+  ],
+  "votes": [
+    {
+      "id": "vote_1",
+      "target_type": "motion",
+      "target_id": "motion_1",
+      "target_version": null,
+      "target_hash": "",
+      "kind": "procedural",
+      "rule": "simple_majority",
+      "denominator": "present_and_voting",
+      "quorum_required": 2,
+      "quorum_met": true,
+      "choices": {
+        "hamilton": "aye",
+        "lincoln": "aye",
+        "mandela": "aye"
+      },
+      "yes": 3,
+      "no": 0,
+      "abstain": 0,
+      "passed": true,
+      "vetoed": false,
+      "veto_holders": [],
+      "closed": true,
+      "note": ""
+    },
+    {
+      "id": "vote_2",
+      "target_type": "motion",
+      "target_id": "motion_2",
+      "target_version": null,
+      "target_hash": "",
+      "kind": "procedural",
+      "rule": "simple_majority",
+      "denominator": "present_and_voting",
+      "quorum_required": 2,
+      "quorum_met": true,
+      "choices": {
+        "hamilton": "aye",
+        "lincoln": "aye",
+        "mandela": "aye"
+      },
+      "yes": 3,
+      "no": 0,
+      "abstain": 0,
+      "passed": true,
+      "vetoed": false,
+      "veto_holders": [],
+      "closed": true,
+      "note": ""
+    },
+    {
+      "id": "vote_3",
+      "target_type": "amendment",
+      "target_id": "amendment_1",
+      "target_version": 0,
+      "target_hash": "85c0e5fdb841",
+      "kind": "substantive",
+      "rule": "simple_majority",
+      "denominator": "present_and_voting",
+      "quorum_required": 2,
+      "quorum_met": true,
+      "choices": {
+        "hamilton": "aye",
+        "lincoln": "aye",
+        "mandela": "aye"
+      },
+      "yes": 3,
+      "no": 0,
+      "abstain": 0,
+      "passed": true,
+      "vetoed": false,
+      "veto_holders": [],
+      "closed": true,
+      "note": ""
+    },
+    {
+      "id": "vote_4",
+      "target_type": "draft",
+      "target_id": "draft-1",
+      "target_version": 1,
+      "target_hash": "2067c6237ab0",
+      "kind": "substantive",
+      "rule": "simple_majority",
+      "denominator": "present_and_voting",
+      "quorum_required": 2,
+      "quorum_met": true,
+      "choices": {
+        "hamilton": "aye",
+        "lincoln": "aye",
+        "mandela": "aye"
+      },
+      "yes": 3,
+      "no": 0,
+      "abstain": 0,
+      "passed": true,
+      "vetoed": false,
+      "veto_holders": [],
+      "closed": true,
+      "note": ""
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "type": "session_started",
+      "actor_id": null,
+      "payload": {
+        "topic": "优化议会结构：是否增设事实核查员并约束结构变更？",
+        "track": "minimal_meta"
+      },
+      "created_at": "2026-12-15T09:43:07+00:00"
+    },
+    {
+      "seq": 2,
+      "type": "opened",
+      "actor_id": null,
+      "payload": {
+        "quorum_required": 2
+      },
+      "created_at": "2026-12-15T09:43:07+00:00"
+    },
+    {
+      "seq": 3,
+      "type": "stage_changed",
+      "actor_id": null,
+      "payload": {
+        "stage": "agenda",
+        "index": 1
+      },
+      "created_at": "2026-12-15T09:43:07+00:00"
+    },
+    {
+      "seq": 4,
+      "type": "agenda_adopted",
+      "actor_id": null,
+      "payload": {
+        "items": [
+          "议会结构优化"
+        ]
+      },
+      "created_at": "2026-12-15T09:43:07+00:00"
+    },
+    {
+      "seq": 5,
+      "type": "stage_changed",
+      "actor_id": null,
+      "payload": {
+        "stage": "general_debate",
+        "index": 2
+      },
+      "created_at": "2026-12-15T09:43:07+00:00"
+    },
+    {
+      "seq": 6,
+      "type": "speech",
+      "actor_id": "hamilton",
+      "payload": {
+        "text": "我支持有期限、可评估的试点，并关注执行条件。",
+        "stage": "general_debate"
+      },
+      "created_at": "2026-12-15T09:43:07+00:00"
+    },
+    {
+      "seq": 7,
+      "type": "speech",
+      "actor_id": "lincoln",
+      "payload": {
+        "text": "我支持有期限、可评估的试点，并关注执行条件。",
+        "stage": "general_debate"
+      },
+      "created_at": "2026-12-15T09:43:07+00:00"
+    },
+    {
+      "seq": 8,
+      "type": "speech",
+      "actor_id": "mandela",
+      "payload": {
+        "text": "我支持有期限、可评估的试点，并关注执行条件。",
+        "stage": "general_debate"
+      },
+      "created_at": "2026-12-15T09:43:07+00:00"
+    },
+    {
+      "seq": 9,
+      "type": "motion_moved",
+      "actor_id": "hamilton",
+      "payload": {
+        "id": "motion_1",
+        "type": "close_debate",
+        "actor_id": "hamilton",
+        "target_id": null,
+        "text": "",
+        "status": "proposed"
+      },
+      "created_at": "2026-12-15T09:43:08+00:00"
+    },
+    {
+      "seq": 10,
+      "type": "vote_cast",
+      "actor_id": "hamilton",
+      "payload": {
+        "target_type": "motion",
+        "target_id": "motion_1",
+        "choice": "aye"
+      },
+      "created_at": "2026-12-15T09:43:08+00:00"
+    },
+    {
+      "seq": 11,
+      "type": "vote_cast",
+      "actor_id": "lincoln",
+      "payload": {
+        "target_type": "motion",
+        "target_id": "motion_1",
+        "choice": "aye"
+      },
+      "created_at": "2026-12-15T09:43:08+00:00"
+    },
+    {
+      "seq": 12,
+      "type": "vote_cast",
+      "actor_id": "mandela",
+      "payload": {
+        "target_type": "motion",
+        "target_id": "motion_1",
+        "choice": "aye"
+      },
+      "created_at": "2026-12-15T09:43:08+00:00"
+    },
+    {
+      "seq": 13,
+      "type": "vote_closed",
+      "actor_id": null,
+      "payload": {
+        "id": "vote_1",
+        "target_type": "motion",
+        "target_id": "motion_1",
+        "target_version": null,
+        "target_hash": "",
+        "kind": "procedural",
+        "rule": "simple_majority",
+        "denominator": "present_and_voting",
+        "quorum_required": 2,
+        "quorum_met": true,
+        "choices": {
+          "hamilton": "aye",
+          "lincoln": "aye",
+          "mandela": "aye"
+        },
+        "yes": 3,
+        "no": 0,
+        "abstain": 0,
+        "passed": true,
+        "vetoed": false,
+        "veto_holders": [],
+        "closed": true,
+        "note": ""
+      },
+      "created_at": "2026-12-15T09:43:08+00:00"
+    },
+    {
+      "seq": 14,
+      "type": "stage_changed",
+      "actor_id": null,
+      "payload": {
+        "stage": "plenary_debate",
+        "index": 3
+      },
+      "created_at": "2026-12-15T09:43:08+00:00"
+    },
+    {
+      "seq": 15,
+      "type": "amendment_proposed",
+      "actor_id": "hamilton",
+      "payload": {
+        "id": "amendment_1",
+        "target_id": "draft-1",
+        "base_version": 0,
+        "clause_index": 0,
+        "operation": "replace",
+        "text": "试点结束前提交公开评估报告；未达门槛则自动退出；续办须重新表决。",
+        "reason": "增加可核验的退出条件。",
+        "author_id": "hamilton",
+        "status": "proposed"
+      },
+      "created_at": "2026-12-15T09:43:08+00:00"
+    },
+    {
+      "seq": 16,
+      "type": "motion_moved",
+      "actor_id": "hamilton",
+      "payload": {
+        "id": "motion_2",
+        "type": "close_debate",
+        "actor_id": "hamilton",
+        "target_id": null,
+        "text": "",
+        "status": "proposed"
+      },
+      "created_at": "2026-12-15T09:43:08+00:00"
+    },
+    {
+      "seq": 17,
+      "type": "vote_cast",
+      "actor_id": "hamilton",
+      "payload": {
+        "target_type": "motion",
+        "target_id": "motion_2",
+        "choice": "aye"
+      },
+      "created_at": "2026-12-15T09:43:08+00:00"
+    },
+    {
+      "seq": 18,
+      "type": "vote_cast",
+      "actor_id": "lincoln",
+      "payload": {
+        "target_type": "motion",
+        "target_id": "motion_2",
+        "choice": "aye"
+      },
+      "created_at": "2026-12-15T09:43:08+00:00"
+    },
+    {
+      "seq": 19,
+      "type": "vote_cast",
+      "actor_id": "mandela",
+      "payload": {
+        "target_type": "motion",
+        "target_id": "motion_2",
+        "choice": "aye"
+      },
+      "created_at": "2026-12-15T09:43:08+00:00"
+    },
+    {
+      "seq": 20,
+      "type": "vote_closed",
+      "actor_id": null,
+      "payload": {
+        "id": "vote_2",
+        "target_type": "motion",
+        "target_id": "motion_2",
+        "target_version": null,
+        "target_hash": "",
+        "kind": "procedural",
+        "rule": "simple_majority",
+        "denominator": "present_and_voting",
+        "quorum_required": 2,
+        "quorum_met": true,
+        "choices": {
+          "hamilton": "aye",
+          "lincoln": "aye",
+          "mandela": "aye"
+        },
+        "yes": 3,
+        "no": 0,
+        "abstain": 0,
+        "passed": true,
+        "vetoed": false,
+        "veto_holders": [],
+        "closed": true,
+        "note": ""
+      },
+      "created_at": "2026-12-15T09:43:08+00:00"
+    },
+    {
+      "seq": 21,
+      "type": "stage_changed",
+      "actor_id": null,
+      "payload": {
+        "stage": "amendment_vote",
+        "index": 4
+      },
+      "created_at": "2026-12-15T09:43:08+00:00"
+    },
+    {
+      "seq": 22,
+      "type": "vote_cast",
+      "actor_id": "hamilton",
+      "payload": {
+        "target_type": "amendment",
+        "target_id": "amendment_1",
+        "choice": "aye"
+      },
+      "created_at": "2026-12-15T09:43:08+00:00"
+    },
+    {
+      "seq": 23,
+      "type": "vote_cast",
+      "actor_id": "lincoln",
+      "payload": {
+        "target_type": "amendment",
+        "target_id": "amendment_1",
+        "choice": "aye"
+      },
+      "created_at": "2026-12-15T09:43:08+00:00"
+    },
+    {
+      "seq": 24,
+      "type": "vote_cast",
+      "actor_id": "mandela",
+      "payload": {
+        "target_type": "amendment",
+        "target_id": "amendment_1",
+        "choice": "aye"
+      },
+      "created_at": "2026-12-15T09:43:08+00:00"
+    },
+    {
+      "seq": 25,
+      "type": "vote_closed",
+      "actor_id": null,
+      "payload": {
+        "id": "vote_3",
+        "target_type": "amendment",
+        "target_id": "amendment_1",
+        "target_version": 0,
+        "target_hash": "85c0e5fdb841",
+        "kind": "substantive",
+        "rule": "simple_majority",
+        "denominator": "present_and_voting",
+        "quorum_required": 2,
+        "quorum_met": true,
+        "choices": {
+          "hamilton": "aye",
+          "lincoln": "aye",
+          "mandela": "aye"
+        },
+        "yes": 3,
+        "no": 0,
+        "abstain": 0,
+        "passed": true,
+        "vetoed": false,
+        "veto_holders": [],
+        "closed": true,
+        "note": ""
+      },
+      "created_at": "2026-12-15T09:43:08+00:00"
+    },
+    {
+      "seq": 26,
+      "type": "amendment_adopted",
+      "actor_id": null,
+      "payload": {
+        "amendment_id": "amendment_1",
+        "draft_version": 1,
+        "hash": "2067c6237ab0"
+      },
+      "created_at": "2026-12-15T09:43:08+00:00"
+    },
+    {
+      "seq": 27,
+      "type": "stage_changed",
+      "actor_id": null,
+      "payload": {
+        "stage": "final_vote",
+        "index": 5
+      },
+      "created_at": "2026-12-15T09:43:08+00:00"
+    },
+    {
+      "seq": 28,
+      "type": "vote_cast",
+      "actor_id": "hamilton",
+      "payload": {
+        "target_type": "draft",
+        "target_id": "draft-1",
+        "choice": "aye"
+      },
+      "created_at": "2026-12-15T09:43:08+00:00"
+    },
+    {
+      "seq": 29,
+      "type": "vote_cast",
+      "actor_id": "lincoln",
+      "payload": {
+        "target_type": "draft",
+        "target_id": "draft-1",
+        "choice": "aye"
+      },
+      "created_at": "2026-12-15T09:43:08+00:00"
+    },
+    {
+      "seq": 30,
+      "type": "vote_cast",
+      "actor_id": "mandela",
+      "payload": {
+        "target_type": "draft",
+        "target_id": "draft-1",
+        "choice": "aye"
+      },
+      "created_at": "2026-12-15T09:43:08+00:00"
+    },
+    {
+      "seq": 31,
+      "type": "vote_closed",
+      "actor_id": null,
+      "payload": {
+        "id": "vote_4",
+        "target_type": "draft",
+        "target_id": "draft-1",
+        "target_version": 1,
+        "target_hash": "2067c6237ab0",
+        "kind": "substantive",
+        "rule": "simple_majority",
+        "denominator": "present_and_voting",
+        "quorum_required": 2,
+        "quorum_met": true,
+        "choices": {
+          "hamilton": "aye",
+          "lincoln": "aye",
+          "mandela": "aye"
+        },
+        "yes": 3,
+        "no": 0,
+        "abstain": 0,
+        "passed": true,
+        "vetoed": false,
+        "veto_holders": [],
+        "closed": true,
+        "note": ""
+      },
+      "created_at": "2026-12-15T09:43:08+00:00"
+    },
+    {
+      "seq": 32,
+      "type": "awaiting_user",
+      "actor_id": null,
+      "payload": {
+        "outcome": "pending_user",
+        "draft_version": 1,
+        "draft_hash": "2067c6237ab0",
+        "yes": 3,
+        "no": 0,
+        "abstain": 0,
+        "requires_user_approval": true,
+        "reason": ""
+      },
+      "created_at": "2026-12-15T09:43:08+00:00"
+    },
+    {
+      "seq": 33,
+      "type": "user_decision",
+      "actor_id": null,
+      "payload": {
+        "decision": "approve",
+        "reason": "UI demo test",
+        "at": "2026-12-15T09:43:12+00:00"
+      },
+      "created_at": "2026-12-15T09:43:12+00:00"
+    }
+  ],
+  "result": {
+    "outcome": "adopted",
+    "draft_version": 1,
+    "draft_hash": "2067c6237ab0",
+    "yes": 3,
+    "no": 0,
+    "abstain": 0,
+    "requires_user_approval": true,
+    "reason": ""
+  },
+  "user_decision": {
+    "decision": "approve",
+    "reason": "UI demo test",
+    "at": "2026-12-15T09:43:12+00:00"
+  },
+  "created_at": "2026-12-15T09:43:07+00:00",
+  "updated_at": "2026-12-15T09:43:12+00:00"
+}
