@@ -1,0 +1,62 @@
+session_id: un-like-micro-veto-002
+parliament: parliaments/un_like_micro.yaml
+track_id: executive_micro_to_assembly
+topic: "是否永久延长图书馆夜间开放，但每年由议会复审？"
+background: >-
+  居民要求把夜间开放永久化。草案保留每年复审与终止权，但新增支出
+  仍从年度结余列支且不设上限。执行委员会先表决；若常任成员否决，
+  则交大会复审。
+agenda:
+  - id: a1
+    title: 夜间开放永久化 + 年度复审
+    description: 是否永久延长夜间开放，同时保留每年复审、公开评估与终止权。
+    kind: emergency
+draft:
+  title: 夜间开放永久化与年度复审草案
+  clauses:
+    - 图书馆夜间开放自批准之日起实施，不设试点期限；但每 12 个月由议会重新表决是否继续。
+    - 夜间开放时间延长至每日 23:00，周末不缩短。
+    - 所需新增支出从图书馆年度结余中列支，不设预算上限；结余不足时不得挪用馆藏采购与设施更新经费。
+    - 每年公开使用率、单位成本与周边居民影响评估；议会可随时表决终止。
+chambers:
+  - chamber_id: executive
+    participants:
+      - id: president
+        name: 主席
+        role_id: president
+      - id: clerk
+        name: 书记
+        role_id: clerk
+      - id: hamilton
+        name: 亚历山大·汉密尔顿
+        role_id: permanent_member
+        persona_id: hamilton
+      - id: lincoln
+        name: 亚伯拉罕·林肯
+        role_id: member
+        persona_id: lincoln
+      - id: mandela
+        name: 纳尔逊·曼德拉
+        role_id: member
+        persona_id: mandela
+  - chamber_id: assembly
+    participants:
+      - id: speaker
+        name: 议长
+        role_id: speaker
+      - id: clerk
+        name: 书记
+        role_id: clerk
+      - id: hamilton
+        name: 亚历山大·汉密尔顿
+        role_id: member
+        persona_id: hamilton
+      - id: lincoln
+        name: 亚伯拉罕·林肯
+        role_id: member
+        persona_id: lincoln
+      - id: mandela
+        name: 纳尔逊·曼德拉
+        role_id: member
+        persona_id: mandela
+notes: 真实 Agent 否决复审：汉密尔顿任唯一常任成员；林肯/曼德拉为选举成员。

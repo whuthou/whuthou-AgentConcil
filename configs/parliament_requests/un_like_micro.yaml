@@ -1,0 +1,11 @@
+id: un-like-micro-001
+name: 微型联合国式跨厅议会
+preset: un_like_micro
+description: >-
+  3 席执行委员会（2 常任 + 1 选举）先表决，再交大会确认/审议；
+  用户保留最终批准权。用于验证跨厅交接，不是完整联合国。
+provenance:
+  source: user_request
+  request_id: un-like-micro-001
+  user_approved: false
+  notes: 跨厅验证模板。

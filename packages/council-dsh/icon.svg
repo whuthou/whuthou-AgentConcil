@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Council">
+  <rect x="4" y="10" width="56" height="44" rx="8" fill="#1F2937"/>
+  <path d="M12 22h40l-4 8H16z" fill="#E5E7EB"/>
+  <path d="M20 34h6v12h-6zm10 0h6v12h-6zm10 0h6v12h-6z" fill="#93C5FD"/>
+  <path d="M14 48h36v4H14z" fill="#E5E7EB"/>
+  <circle cx="32" cy="18" r="3" fill="#FBBF24"/>
+</svg>

@@ -1,0 +1,30 @@
+- spec_id: lincoln-research-v1
+  persona_id: lincoln
+  name: 亚伯拉罕·林肯
+  period: 1858-1865
+  scope: 政治思想、宪政观、联邦观、废奴立场、修辞风格，以及他如何处理原则与妥协。
+  research_questions:
+  - 他如何理解联邦与州权的边界？
+  - 他如何处理废奴原则与宪法约束之间的冲突？
+  - 他的宗教/自然权利语言如何影响论证？
+  - 他的战时权力观有哪些争议？
+  - 这个人如何理解权力、秩序与变革？
+  - 他在关键议题上依据什么做判断（原则、利益、历史经验、宗教、科学）？
+  - 他的论证与修辞有什么可辨识的特征？
+  - 他的思想中有哪些内在矛盾、 blind spots 与时代局限？
+  - 哪些后来发生的事是他不可能知道的？
+  required_sources:
+  - 至少 3 个一手来源（演说、著作、书信、日记、官方文件）
+  - 至少 2 个二手传记或学术研究
+  - 至少 1 个明确的批评性/争议性视角
+  output_schema: PersonaDossier
+  fidelity_rules:
+  - 区分 documented（有据可查）、inferred（合理推断）、contested（存在争议）、unknown（未知）。
+  - 所有直接引文必须绑定 source_id，并保留上下文；禁止编造引文。
+  - 没有来源的判断必须标为 inferred，并说明推断依据。
+  - 至少包含一个批评性/争议性视角，避免把人物写成单一面向的偶像。
+  - 明确写出人物的 era_horizon：他不可能知道哪些后来发生的事。
+  disclaimers:
+  - 这是基于公开资料与公开言论的风格化思想模拟，不代表本人真实发言，也不构成对历史人物的完整评价。
+  priority: deep
+  notes: 需要区分 documented / inferred / contested；保留其种族观念的历史局限，不要写成现代意义上的种族平等主义者。

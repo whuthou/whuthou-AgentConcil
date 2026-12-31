@@ -1,0 +1,10 @@
+id: executive-micro-001
+name: 3 席执行委员会
+preset: executive_micro
+description: >-
+  最小执行轨道验证：3 席，2 常任 + 1 选举；2 票门槛；实质事项常任可否决。
+provenance:
+  source: user_request
+  request_id: executive-micro-001
+  user_approved: false
+  notes: 仅用于验证执行轨道与否决机制，不是完整联合国安理会。

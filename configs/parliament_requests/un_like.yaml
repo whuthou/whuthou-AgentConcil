@@ -1,0 +1,12 @@
+id: un-like-001
+name: 联合国式双轨议会
+preset: un_like
+description: >-
+  联合国式结构：大会负责广泛审议；执行委员会负责紧急/执行事项，
+  15 席、5 常任、9 票门槛、实质事项可否决；宪制会议负责修改自身规则。
+  所有结果最终呈报用户批准。
+provenance:
+  source: user_request
+  request_id: un-like-001
+  user_approved: false
+  notes: 参考联合国大会与安全理事会的制度逻辑，不是对联合国的复制。

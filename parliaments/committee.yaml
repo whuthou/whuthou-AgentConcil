@@ -1,0 +1,463 @@
+id: committee-001
+name: 委员会 + 大会
+version: '0.1'
+description: 普通议案流程：先由工作委员会起草与修订，再交大会表决。
+chambers:
+- id: assembly
+  name: 大会
+  kind: plenary
+  seats:
+    mode: all_members
+    total: null
+    permanent: 0
+    elected: 0
+    observers: 0
+    selection: assignment
+    permanent_members: []
+    notes: 所有议员；适合大会轨道
+  quorum: 0.5
+  roles:
+  - id: speaker
+    title: 议长
+    kind: presiding
+    count: 1
+    voting: false
+    neutrality: true
+    duties:
+    - 确认法定人数
+    - 维持发言顺序
+    - 裁定程序问题
+    - 宣布表决结果
+    notes: ''
+  - id: member
+    title: 议员
+    kind: member
+    count: 1
+    voting: true
+    neutrality: false
+    duties:
+    - 阅读简报与文本
+    - 发言、提案、修正、表决
+    notes: ''
+  - id: clerk
+    title: 书记
+    kind: secretariat
+    count: 1
+    voting: false
+    neutrality: true
+    duties:
+    - 登记文本与版本
+    - 统计票数
+    - 保存纪要
+    notes: ''
+  - id: fact_checker
+    title: 事实核查员
+    kind: verification
+    count: 1
+    voting: false
+    neutrality: true
+    duties:
+    - 核验事实与来源
+    - 标记无依据主张
+    notes: ''
+  voting:
+    procedural:
+      threshold: simple_majority
+      denominator: present_and_voting
+      value: null
+      abstention: ignore
+      tie: revote_then_reject
+      veto: null
+    substantive:
+      threshold: simple_majority
+      denominator: present_and_voting
+      value: null
+      abstention: ignore
+      tie: revote_then_reject
+      veto: null
+    roll_call: true
+    explanation_of_vote: true
+  motions:
+  - id: point_of_order
+    label: 程序问题
+    kind: procedural
+    vote_kind: procedural
+    precedence: 100
+    debatable: false
+    description: 立即裁决程序争议；不得借机讨论实质。
+  - id: suspend_meeting
+    label: 暂停会议
+    kind: procedural
+    vote_kind: procedural
+    precedence: 90
+    debatable: false
+    description: ''
+  - id: adjourn_meeting
+    label: 休会
+    kind: procedural
+    vote_kind: procedural
+    precedence: 80
+    debatable: false
+    description: ''
+  - id: adjourn_debate
+    label: 暂停辩论
+    kind: procedural
+    vote_kind: procedural
+    precedence: 70
+    debatable: true
+    description: ''
+  - id: close_debate
+    label: 终止辩论
+    kind: procedural
+    vote_kind: procedural
+    precedence: 60
+    debatable: true
+    description: ''
+  - id: refer_to_committee
+    label: 交付委员会
+    kind: procedural
+    vote_kind: procedural
+    precedence: 50
+    debatable: true
+    description: ''
+  - id: divide_proposal
+    label: 分段表决
+    kind: procedural
+    vote_kind: procedural
+    precedence: 40
+    debatable: true
+    description: ''
+  - id: amend
+    label: 修正
+    kind: substantive
+    vote_kind: substantive
+    precedence: 30
+    debatable: true
+    description: ''
+  - id: withdraw
+    label: 撤回
+    kind: procedural
+    vote_kind: procedural
+    precedence: 20
+    debatable: false
+    description: ''
+  - id: reconsider
+    label: 重新审议
+    kind: substantive
+    vote_kind: substantive
+    precedence: 10
+    debatable: true
+    description: ''
+  - id: request_information
+    label: 请求情报
+    kind: information
+    vote_kind: procedural
+    precedence: 5
+    debatable: false
+    description: 要求 Lead 补充数据或定义接口。
+  - id: recusal
+    label: 回避动议
+    kind: procedural
+    vote_kind: procedural
+    precedence: 4
+    debatable: true
+    description: ''
+  stages:
+  - id: call_to_order
+    label: 开会
+    kind: call_to_order
+    allowed_motions:
+    - point_of_order
+    - suspend_meeting
+    - adjourn_meeting
+    timebox_minutes: 5
+    description: ''
+  - id: agenda
+    label: 通过议程
+    kind: agenda
+    allowed_motions:
+    - point_of_order
+    - suspend_meeting
+    - adjourn_meeting
+    timebox_minutes: 10
+    description: ''
+  - id: general_debate
+    label: 一般性辩论
+    kind: debate
+    allowed_motions:
+    - point_of_order
+    - suspend_meeting
+    - adjourn_debate
+    - close_debate
+    - request_information
+    timebox_minutes: 20
+    description: ''
+  - id: committee_report
+    label: 委员会报告
+    kind: committee
+    allowed_motions:
+    - point_of_order
+    - suspend_meeting
+    - adjourn_debate
+    - close_debate
+    timebox_minutes: 10
+    description: ''
+  - id: plenary_debate
+    label: 全会辩论
+    kind: debate
+    allowed_motions:
+    - point_of_order
+    - suspend_meeting
+    - adjourn_debate
+    - close_debate
+    - amend
+    - divide_proposal
+    - request_information
+    - recusal
+    timebox_minutes: 20
+    description: ''
+  - id: amendment_vote
+    label: 修正案表决
+    kind: amendment
+    allowed_motions:
+    - point_of_order
+    - divide_proposal
+    - withdraw
+    timebox_minutes: 10
+    description: ''
+  - id: final_vote
+    label: 最终表决
+    kind: vote
+    allowed_motions:
+    - point_of_order
+    - divide_proposal
+    timebox_minutes: 10
+    description: ''
+  - id: archive
+    label: 归档
+    kind: archive
+    allowed_motions: []
+    timebox_minutes: 5
+    description: ''
+  description: 大会轨道：全体议员、建议性、简单多数。
+- id: committee
+  name: 工作委员会
+  kind: committee
+  seats:
+    mode: fixed
+    total: 9
+    permanent: 0
+    elected: 0
+    observers: 0
+    selection: assignment
+    permanent_members: []
+    notes: 9 席工作委员会
+  quorum: 0.5
+  roles:
+  - id: chair
+    title: 委员会主席
+    kind: presiding
+    count: 1
+    voting: false
+    neutrality: true
+    duties:
+    - 主持委员会
+    - 维持秩序
+    - 宣布委员会结果
+    notes: ''
+  - id: member
+    title: 议员
+    kind: member
+    count: 1
+    voting: true
+    neutrality: false
+    duties:
+    - 阅读简报与文本
+    - 发言、提案、修正、表决
+    notes: ''
+  - id: rapporteur
+    title: 报告员
+    kind: drafting
+    count: 1
+    voting: false
+    neutrality: false
+    duties:
+    - 汇总委员会意见
+    - 向大会报告
+    notes: ''
+  - id: clerk
+    title: 书记
+    kind: secretariat
+    count: 1
+    voting: false
+    neutrality: true
+    duties:
+    - 登记文本与版本
+    - 统计票数
+    - 保存纪要
+    notes: ''
+  voting:
+    procedural:
+      threshold: simple_majority
+      denominator: present_and_voting
+      value: null
+      abstention: ignore
+      tie: revote_then_reject
+      veto: null
+    substantive:
+      threshold: simple_majority
+      denominator: present_and_voting
+      value: null
+      abstention: ignore
+      tie: revote_then_reject
+      veto: null
+    roll_call: true
+    explanation_of_vote: true
+  motions:
+  - id: point_of_order
+    label: 程序问题
+    kind: procedural
+    vote_kind: procedural
+    precedence: 100
+    debatable: false
+    description: 立即裁决程序争议；不得借机讨论实质。
+  - id: suspend_meeting
+    label: 暂停会议
+    kind: procedural
+    vote_kind: procedural
+    precedence: 90
+    debatable: false
+    description: ''
+  - id: adjourn_meeting
+    label: 休会
+    kind: procedural
+    vote_kind: procedural
+    precedence: 80
+    debatable: false
+    description: ''
+  - id: adjourn_debate
+    label: 暂停辩论
+    kind: procedural
+    vote_kind: procedural
+    precedence: 70
+    debatable: true
+    description: ''
+  - id: close_debate
+    label: 终止辩论
+    kind: procedural
+    vote_kind: procedural
+    precedence: 60
+    debatable: true
+    description: ''
+  - id: divide_proposal
+    label: 分段表决
+    kind: procedural
+    vote_kind: procedural
+    precedence: 40
+    debatable: true
+    description: ''
+  - id: amend
+    label: 修正
+    kind: substantive
+    vote_kind: substantive
+    precedence: 30
+    debatable: true
+    description: ''
+  - id: withdraw
+    label: 撤回
+    kind: procedural
+    vote_kind: procedural
+    precedence: 20
+    debatable: false
+    description: ''
+  - id: request_information
+    label: 请求情报
+    kind: information
+    vote_kind: procedural
+    precedence: 5
+    debatable: false
+    description: 要求 Lead 补充数据或定义接口。
+  stages:
+  - id: call_to_order
+    label: 开会
+    kind: call_to_order
+    allowed_motions:
+    - point_of_order
+    - suspend_meeting
+    - adjourn_meeting
+    timebox_minutes: 5
+    description: ''
+  - id: agenda
+    label: 通过议程
+    kind: agenda
+    allowed_motions:
+    - point_of_order
+    - suspend_meeting
+    - adjourn_meeting
+    timebox_minutes: 10
+    description: ''
+  - id: committee_drafting
+    label: 委员会起草
+    kind: committee
+    allowed_motions:
+    - point_of_order
+    - suspend_meeting
+    - adjourn_debate
+    - close_debate
+    - amend
+    - divide_proposal
+    timebox_minutes: 20
+    description: ''
+  - id: amendment_vote
+    label: 修正案表决
+    kind: amendment
+    allowed_motions:
+    - point_of_order
+    - divide_proposal
+    - withdraw
+    timebox_minutes: 10
+    description: ''
+  - id: final_vote
+    label: 最终表决
+    kind: vote
+    allowed_motions:
+    - point_of_order
+    - divide_proposal
+    timebox_minutes: 10
+    description: ''
+  - id: archive
+    label: 归档
+    kind: archive
+    allowed_motions: []
+    timebox_minutes: 5
+    description: ''
+  description: 委员会：起草、修订、形成报告。
+tracks:
+- id: committee
+  label: 委员会 + 大会
+  agenda_types:
+  - open
+  - decision
+  chambers:
+  - committee
+  - assembly
+  user_approval: true
+  description: 先委员会起草，再大会表决。
+user_authority:
+  final_approval: true
+  can_veto: true
+  can_return: true
+  can_convene_emergency: true
+  can_override_veto: false
+  binding_default: false
+  notes: ''
+defaults: {}
+provenance:
+  source: user_request
+  request_id: committee-001
+  resolution_id: ''
+  authorized_by: ''
+  based_on_version: ''
+  user_approved: false
+  notes: ''
+  created_at: '2026-11-09T10:21:59+00:00'

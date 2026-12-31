@@ -1,0 +1,11 @@
+id: minimal-001
+name: 最小议会
+preset: minimal
+description: >-
+  最基础的议会：一个全体会议、简单多数、最小动议集。用于验证状态机、
+  动议与计票，不预设任何国家或联合国结构。
+provenance:
+  source: user_request
+  request_id: minimal-001
+  user_approved: false
+  notes: 基础模板，可由用户或议会后续扩展。

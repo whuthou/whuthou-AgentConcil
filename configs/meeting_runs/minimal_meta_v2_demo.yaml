@@ -1,0 +1,43 @@
+session_id: minimal-meta-v2-001
+parliament: parliaments/minimal_meta_v2.yaml
+chamber_id: plenary
+track_id: minimal_meta
+topic: "新结构复会：确认事实核查员到位且不参与表决"
+background: >-
+  议会 v0.2 结构已获用户批准：全体会议角色中增设一名中立事实核查员（不投票）。
+  本场为使用新配置的复会验证，确认事实核查员进入会场、只核查不表决，
+  其余程序与 v0.1 一致（简单多数、用户最终批准）。
+agenda:
+  - id: a1
+    title: 复会验证
+    description: 确认 v0.2 结构生效：事实核查员存在且不参与表决。
+    kind: meta
+draft:
+  title: 新结构复会确认草案
+  clauses:
+    - 确认 v0.2 议会结构生效：事实核查员列席，不参与表决。
+    - 事实核查员对关键 claim 标注证据状态，其核查记录写入纪要。
+participants:
+  - id: speaker
+    name: 议长
+    role_id: speaker
+  - id: clerk
+    name: 书记
+    role_id: clerk
+  - id: fact_checker
+    name: 事实核查员
+    role_id: fact_checker
+  - id: hamilton
+    name: 亚历山大·汉密尔顿
+    role_id: member
+    persona_id: hamilton
+  - id: lincoln
+    name: 亚伯拉罕·林肯
+    role_id: member
+    persona_id: lincoln
+  - id: mandela
+    name: 纳尔逊·曼德拉
+    role_id: member
+    persona_id: mandela
+script: []
+notes: 模式二第 6 步：用批准后的 v0.2 配置复会，验证 fact_checker 存在且不投票。

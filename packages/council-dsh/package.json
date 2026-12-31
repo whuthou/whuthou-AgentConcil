@@ -1,0 +1,31 @@
+{
+  "name": "@local/council-dsh",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "description": "Council 议会会议 Host + Client 插件：通过 Python sidecar 创建、运行、查看和裁决会议。",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-layout"]
+    }
+  }
+}

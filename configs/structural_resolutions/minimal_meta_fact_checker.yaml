@@ -1,0 +1,28 @@
+resolution_id: struct-meta-001
+title: 增设事实核查员并约束结构变更
+changes:
+  - target: chamber.roles
+    operation: add
+    value:
+      id: fact_checker
+      title: 事实核查员
+      kind: verification
+      count: 1
+      voting: false
+      neutrality: true
+      duties:
+        - 核查关键 claim
+        - 标注证据缺口
+    rationale: 提高事实核查独立性
+  - target: userAuthority.finalApproval
+    operation: assert
+    value: true
+    rationale: 结构变更仍需用户批准
+requires_user_approval: true
+votes:
+  aye: 3
+  nay: 0
+draft_version: 1
+draft_hash: 0b8f8150b557
+source_session: minimal-meta-001
+notes: 来自最小元议程的真实 Agent 大会讨论；由用户批准后应用。

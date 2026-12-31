@@ -1,0 +1,57 @@
+session:
+  topic: "是否将联邦最低工资提高至每小时 17 美元，并建立全国带薪育儿假制度？"
+  context: >-
+    通胀侵蚀了低薪工人的实际工资，但中小企业主担心用工成本上升。
+    联邦制下，各州最低工资与育儿假水平差异很大。
+  rules:
+    seats: 6
+    quorum: 4
+    threshold: 0.6667
+    rounds: 2
+    speaking_limit: 300
+    tie_rule: status_quo
+
+members:
+  - id: speaker
+    archetype: speaker
+    name: 议长
+
+  - id: dem_progressive
+    archetype: us_democrat
+    variant: progressive
+    name: 民主党进步派议员
+
+  - id: dem_moderate
+    archetype: us_democrat
+    variant: moderate
+    name: 民主党温和派议员
+
+  - id: rep_establishment
+    archetype: us_republican
+    variant: establishment
+    name: 共和党建制派议员
+
+  - id: rep_populist
+    archetype: us_republican
+    variant: populist
+    name: 共和党民粹派议员
+
+  - id: independent
+    archetype: independent
+    name: 独立议员
+
+  - id: expert
+    archetype: expert
+    name: 劳动经济学家
+    knowledge: [劳动经济学, 最低工资实证, 育儿假国际比较]
+    bio: >-
+      劳动经济学顾问。熟悉最低工资与就业关系的实证争议、育儿假的
+      劳动力供给效应以及各国制度差异。不替议会决定公平与否。
+
+  - id: devil_advocate
+    archetype: devil_advocate
+    name: 魔鬼代言人
+
+  - id: fact_checker
+    archetype: fact_checker
+    name: 事实核查员

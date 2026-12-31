@@ -1,0 +1,41 @@
+session_id: executive-micro-001
+parliament: parliaments/executive_micro.yaml
+chamber_id: executive
+track_id: executive_micro
+topic: "是否批准向冲突地区部署维和部队？"
+background: >-
+  某地区停火协议脆弱，平民伤亡上升。执行委员会需决定是否授权部署一支
+  维和部队，期限 12 个月；预算与撤出条件尚需明确。
+agenda:
+  - id: a1
+    title: 维和部署授权
+    description: 是否授权部署维和部队，并设定期限、预算与撤出条件。
+    kind: emergency
+draft:
+  title: 维和部署授权草案
+  clauses:
+    - 授权部署一支维和部队，期限 12 个月。
+    - 兵力规模以保护平民与监测停火为限。
+    - 预算由成员国自愿捐款与分摊相结合。
+    - 每 6 个月提交评估报告，条件变化时提前复审。
+participants:
+  - id: president
+    name: 主席
+    role_id: president
+  - id: clerk
+    name: 书记
+    role_id: clerk
+  - id: hamilton
+    name: 亚历山大·汉密尔顿
+    role_id: permanent_member
+    persona_id: hamilton
+  - id: lincoln
+    name: 亚伯拉罕·林肯
+    role_id: permanent_member
+    persona_id: lincoln
+  - id: mandela
+    name: 纳尔逊·曼德拉
+    role_id: member
+    persona_id: mandela
+script: []
+notes: 执行轨道单厅验证；用于检查 3 席、2 常任、2 票门槛与实质否决。

@@ -1,0 +1,9 @@
+- insert:
+    - id: council-dsh
+      name: '@local/council-dsh'
+      config:
+        councilRoot: 'D:/项目/Council'
+        python: python
+        runsDir: runs
+        backend: scripted
+        maxSteps: 80

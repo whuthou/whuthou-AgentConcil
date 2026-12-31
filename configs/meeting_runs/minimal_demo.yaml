@@ -1,0 +1,149 @@
+session_id: minimal-demo-001
+parliament: parliaments/minimal.yaml
+chamber_id: plenary
+topic: "是否在社区图书馆增设夜间开放时段？"
+background: >-
+  社区图书馆目前 18:00 闭馆，部分上班族与学生希望延长到 22:00。
+  延长开放会增加人工、安保与能源成本，也可能影响周边居民。
+agenda:
+  - id: a1
+    title: 夜间开放试点
+    description: 是否举行为期 6 个月的夜间开放试点，并设置评估与退出机制。
+    kind: decision
+draft:
+  title: 社区图书馆夜间开放试点方案
+  clauses:
+    - 自批准之日起，举行为期 6 个月的夜间开放试点。
+    - 试点期间每周一至周五延长开放至 21:30，周末维持原时间。
+    - 增设夜间安保与值班人员，预算从图书馆年度结余中列支。
+    - 试点结束前一个月提交评估报告，若使用率低于阈值则自动退出。
+participants:
+  - id: speaker
+    name: 议长
+    role_id: speaker
+  - id: clerk
+    name: 书记
+    role_id: clerk
+  - id: alice
+    name: 议员 A（上班族代表）
+    role_id: member
+  - id: bob
+    name: 议员 B（财政保守派）
+    role_id: member
+  - id: carol
+    name: 议员 C（图书馆之友）
+    role_id: member
+  - id: dave
+    name: 议员 D（社区居民）
+    role_id: member
+  - id: eve
+    name: 议员 E（安保与成本）
+    role_id: member
+script:
+  - action: open
+  - action: adopt_agenda
+
+  - action: speak
+    actor: alice
+    text: 我支持试点。很多上班族 18:00 才下班，夜间开放是实际需求，建议先做 6 个月试点。
+  - action: speak
+    actor: bob
+    text: 我担心成本。人工、安保、能源都要钱，预算从哪里来？如果没有退出机制，试点容易变成永久支出。
+  - action: speak
+    actor: carol
+    text: 图书馆的价值不只是借书，也是社区空间。可以用使用率、夜间借阅量和居民反馈来评估。
+  - action: move
+    actor: alice
+    motion: close_debate
+
+  - action: vote
+    actor: alice
+    choice: aye
+  - action: vote
+    actor: bob
+    choice: nay
+  - action: vote
+    actor: carol
+    choice: aye
+  - action: vote
+    actor: dave
+    choice: aye
+  - action: vote
+    actor: eve
+    choice: nay
+  - action: close_vote
+    target_type: motion
+
+  - action: speak
+    actor: dave
+    text: 我支持试点，但希望周末也至少开放一天，否则上班族还是用不上。
+  - action: speak
+    actor: eve
+    text: 如果延长到 21:30，安保必须同步延长；我建议把安保成本写进条款。
+  - action: amend
+    actor: dave
+    clause_index: 1
+    text: 试点期间每周一至周五延长开放至 21:30，周六延长至 20:00，周日维持原时间。
+    reason: 覆盖周末部分需求，同时控制成本。
+  - action: move
+    actor: carol
+    motion: close_debate
+
+  - action: vote
+    actor: alice
+    choice: aye
+  - action: vote
+    actor: bob
+    choice: aye
+  - action: vote
+    actor: carol
+    choice: aye
+  - action: vote
+    actor: dave
+    choice: nay
+  - action: vote
+    actor: eve
+    choice: nay
+  - action: close_vote
+    target_type: motion
+
+  - action: vote
+    actor: alice
+    choice: aye
+  - action: vote
+    actor: bob
+    choice: nay
+  - action: vote
+    actor: carol
+    choice: aye
+  - action: vote
+    actor: dave
+    choice: aye
+  - action: vote
+    actor: eve
+    choice: nay
+  - action: close_vote
+    target_type: amendment
+
+  - action: vote
+    actor: alice
+    choice: aye
+  - action: vote
+    actor: bob
+    choice: nay
+  - action: vote
+    actor: carol
+    choice: aye
+  - action: vote
+    actor: dave
+    choice: aye
+  - action: vote
+    actor: eve
+    choice: nay
+  - action: close_vote
+    target_type: draft
+
+  - action: user_decision
+    decision: approve
+    reason: 试点有明确期限、评估与退出机制，成本可控，同意试行。
+  - action: archive

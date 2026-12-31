@@ -1,0 +1,11 @@
+id: un-like-constitutional-micro-001
+name: 微型宪制跨厅议会
+preset: un_like_constitutional_micro
+description: >-
+  大会先议，再交 3 席宪制会议（2 常任 + 1 选举）；2/3 门槛、常任同意、
+  用户最终批准。用于验证 meta 议程的跨厅流程。
+provenance:
+  source: user_request
+  request_id: un-like-constitutional-micro-001
+  user_approved: false
+  notes: 宪制轨道验证模板。

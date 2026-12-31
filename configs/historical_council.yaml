@@ -1,0 +1,42 @@
+session:
+  topic: "联邦政府是否应设立国家工业银行，以补贴战略产业并协调基础设施投资？"
+  context: >-
+    一个面临产业空心化、区域差距扩大与外部技术竞争压力的联邦制国家。
+    联邦财政仍有举债空间，但地方对中央集权高度敏感。
+  rules:
+    seats: 7
+    quorum: 5
+    threshold: 0.6667
+    rounds: 2
+    speaking_limit: 320
+    tie_rule: status_quo
+
+members:
+  - id: speaker
+    archetype: speaker
+    name: 议长
+
+  - id: hamilton
+    archetype: hamilton
+
+  - id: jefferson
+    archetype: jefferson
+
+  - id: lincoln
+    archetype: lincoln
+
+  - id: bismarck
+    archetype: bismarck
+
+  - id: churchill
+    archetype: churchill
+
+  - id: de_gaulle
+    archetype: de_gaulle
+
+  - id: mandela
+    archetype: mandela
+
+  - id: fact_checker
+    archetype: fact_checker
+    name: 事实核查员

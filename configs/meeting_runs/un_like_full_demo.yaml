@@ -1,0 +1,131 @@
+session_id: un-like-full-001
+parliament: parliaments/un_like.yaml
+track_id: executive
+topic: 是否批准向冲突地区部署维和部队？
+background: 某地区停火协议脆弱，平民伤亡上升。执行委员会 15 席、5 常任、9 票门槛；若常任成员否决，则交大会复审。
+agenda:
+- id: a1
+  title: 维和部署授权
+  description: 是否授权部署维和部队，并设定期限、预算与撤出条件。
+  kind: emergency
+draft:
+  title: 维和部署授权草案
+  clauses:
+  - 授权部署一支维和部队，期限 12 个月。
+  - 兵力规模以保护平民与监测停火为限。
+  - 预算由成员国自愿捐款与分摊相结合，单列账目并公开。
+  - 每 6 个月提交评估报告，条件变化时提前复审；续期须重新表决。
+chambers:
+- chamber_id: executive
+  participants:
+  - id: president
+    name: 主席
+    role_id: president
+  - id: clerk
+    name: 书记
+    role_id: clerk
+  - id: hamilton
+    name: 亚历山大·汉密尔顿
+    role_id: permanent_member
+    persona_id: hamilton
+  - id: lincoln
+    name: 亚伯拉罕·林肯
+    role_id: permanent_member
+    persona_id: lincoln
+  - id: mandela
+    name: 纳尔逊·曼德拉
+    role_id: permanent_member
+    persona_id: mandela
+  - id: p_4
+    name: 阿德里安·莫雷诺
+    role_id: permanent_member
+  - id: p_5
+    name: 阿米娜·哈桑
+    role_id: permanent_member
+  - id: m_1
+    name: 陈立
+    role_id: member
+  - id: m_2
+    name: 李安
+    role_id: member
+  - id: m_3
+    name: 王敏
+    role_id: member
+  - id: m_4
+    name: 张远
+    role_id: member
+  - id: m_5
+    name: 刘思
+    role_id: member
+  - id: m_6
+    name: 赵宁
+    role_id: member
+  - id: m_7
+    name: 周衡
+    role_id: member
+  - id: m_8
+    name: 吴静
+    role_id: member
+  - id: m_9
+    name: 郑一
+    role_id: member
+  - id: m_10
+    name: 孙和
+    role_id: member
+- chamber_id: assembly
+  participants:
+  - id: speaker
+    name: 议长
+    role_id: speaker
+  - id: clerk
+    name: 书记
+    role_id: clerk
+  - id: hamilton
+    name: 亚历山大·汉密尔顿
+    role_id: member
+    persona_id: hamilton
+  - id: lincoln
+    name: 亚伯拉罕·林肯
+    role_id: member
+    persona_id: lincoln
+  - id: mandela
+    name: 纳尔逊·曼德拉
+    role_id: member
+    persona_id: mandela
+  - id: p_4
+    name: 阿德里安·莫雷诺
+    role_id: member
+  - id: p_5
+    name: 阿米娜·哈桑
+    role_id: member
+  - id: m_1
+    name: 陈立
+    role_id: member
+  - id: m_2
+    name: 李安
+    role_id: member
+  - id: m_3
+    name: 王敏
+    role_id: member
+  - id: m_4
+    name: 张远
+    role_id: member
+  - id: m_5
+    name: 刘思
+    role_id: member
+  - id: m_6
+    name: 赵宁
+    role_id: member
+  - id: m_7
+    name: 周衡
+    role_id: member
+  - id: m_8
+    name: 吴静
+    role_id: member
+  - id: m_9
+    name: 郑一
+    role_id: member
+  - id: m_10
+    name: 孙和
+    role_id: member
+notes: 完整 15 席 un_like 执行轨道验证：15 席/5 常任/9 票门槛/否决；scripted 或 deepseek 后端。

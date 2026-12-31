@@ -1,0 +1,507 @@
+{
+  "$defs": {
+    "Belief": {
+      "additionalProperties": false,
+      "description": "一条世界观信念，必须能追溯到来源或明确标为推断。",
+      "properties": {
+        "topic": {
+          "title": "Topic",
+          "type": "string"
+        },
+        "statement": {
+          "title": "Statement",
+          "type": "string"
+        },
+        "fidelity": {
+          "default": "documented",
+          "enum": [
+            "documented",
+            "inferred",
+            "contested",
+            "unknown"
+          ],
+          "title": "Fidelity",
+          "type": "string"
+        },
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "topic",
+        "statement"
+      ],
+      "title": "Belief",
+      "type": "object"
+    },
+    "DecisionHeuristics": {
+      "additionalProperties": false,
+      "description": "“遇到新问题会怎么想”比“他支持什么政策”更重要。",
+      "properties": {
+        "questions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Questions",
+          "type": "array"
+        },
+        "evidence_preferences": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Preferences",
+          "type": "array"
+        },
+        "risk_attitude": {
+          "default": "",
+          "title": "Risk Attitude",
+          "type": "string"
+        },
+        "time_horizon": {
+          "default": "",
+          "title": "Time Horizon",
+          "type": "string"
+        },
+        "compromise_style": {
+          "default": "",
+          "title": "Compromise Style",
+          "type": "string"
+        },
+        "decision_speed": {
+          "default": "",
+          "title": "Decision Speed",
+          "type": "string"
+        },
+        "uncertainty_style": {
+          "default": "",
+          "title": "Uncertainty Style",
+          "type": "string"
+        }
+      },
+      "title": "DecisionHeuristics",
+      "type": "object"
+    },
+    "DossierQuote": {
+      "additionalProperties": false,
+      "description": "研究阶段收集的关键引文；必须绑定来源。",
+      "properties": {
+        "quote": {
+          "title": "Quote",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "context": {
+          "default": "",
+          "title": "Context",
+          "type": "string"
+        },
+        "interpretation": {
+          "default": "",
+          "title": "Interpretation",
+          "type": "string"
+        },
+        "fidelity": {
+          "default": "documented",
+          "enum": [
+            "documented",
+            "inferred",
+            "contested",
+            "unknown"
+          ],
+          "title": "Fidelity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "quote",
+        "source_id"
+      ],
+      "title": "DossierQuote",
+      "type": "object"
+    },
+    "FidelityNotes": {
+      "additionalProperties": false,
+      "properties": {
+        "documented": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Documented",
+          "type": "array"
+        },
+        "inferred": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Inferred",
+          "type": "array"
+        },
+        "contested": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Contested",
+          "type": "array"
+        },
+        "era_horizon": {
+          "default": "",
+          "title": "Era Horizon",
+          "type": "string"
+        },
+        "confidence": {
+          "default": "medium",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "title": "Confidence",
+          "type": "string"
+        },
+        "curator_notes": {
+          "default": "",
+          "title": "Curator Notes",
+          "type": "string"
+        }
+      },
+      "title": "FidelityNotes",
+      "type": "object"
+    },
+    "PersonaIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "full_name": {
+          "default": "",
+          "title": "Full Name",
+          "type": "string"
+        },
+        "era": {
+          "default": "",
+          "title": "Era",
+          "type": "string"
+        },
+        "nationality": {
+          "default": "",
+          "title": "Nationality",
+          "type": "string"
+        },
+        "roles": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Roles",
+          "type": "array"
+        },
+        "faction": {
+          "default": "",
+          "title": "Faction",
+          "type": "string"
+        },
+        "context": {
+          "default": "",
+          "title": "Context",
+          "type": "string"
+        },
+        "bio": {
+          "default": "",
+          "title": "Bio",
+          "type": "string"
+        }
+      },
+      "title": "PersonaIdentity",
+      "type": "object"
+    },
+    "PersonaSource": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "author": {
+          "default": "",
+          "title": "Author",
+          "type": "string"
+        },
+        "year": {
+          "default": "",
+          "title": "Year",
+          "type": "string"
+        },
+        "kind": {
+          "default": "secondary",
+          "enum": [
+            "primary",
+            "secondary",
+            "critical",
+            "reference",
+            "other"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "url": {
+          "default": "",
+          "title": "Url",
+          "type": "string"
+        },
+        "citation": {
+          "default": "",
+          "title": "Citation",
+          "type": "string"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        },
+        "reliability": {
+          "default": "medium",
+          "enum": [
+            "high",
+            "medium",
+            "low",
+            "unknown"
+          ],
+          "title": "Reliability",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title"
+      ],
+      "title": "PersonaSource",
+      "type": "object"
+    },
+    "PersonaWorldview": {
+      "additionalProperties": false,
+      "properties": {
+        "core_values": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Core Values",
+          "type": "array"
+        },
+        "beliefs": {
+          "items": {
+            "$ref": "#/$defs/Belief"
+          },
+          "title": "Beliefs",
+          "type": "array"
+        },
+        "view_of_power": {
+          "default": "",
+          "title": "View Of Power",
+          "type": "string"
+        },
+        "view_of_human_nature": {
+          "default": "",
+          "title": "View Of Human Nature",
+          "type": "string"
+        },
+        "view_of_change": {
+          "default": "",
+          "title": "View Of Change",
+          "type": "string"
+        },
+        "intellectual_tradition": {
+          "default": "",
+          "title": "Intellectual Tradition",
+          "type": "string"
+        }
+      },
+      "title": "PersonaWorldview",
+      "type": "object"
+    },
+    "Rhetoric": {
+      "additionalProperties": false,
+      "properties": {
+        "tone": {
+          "default": "",
+          "title": "Tone",
+          "type": "string"
+        },
+        "pace": {
+          "default": "",
+          "title": "Pace",
+          "type": "string"
+        },
+        "devices": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Devices",
+          "type": "array"
+        },
+        "tics": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tics",
+          "type": "array"
+        },
+        "address": {
+          "default": "",
+          "title": "Address",
+          "type": "string"
+        },
+        "sample_lines": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sample Lines",
+          "type": "array"
+        }
+      },
+      "title": "Rhetoric",
+      "type": "object"
+    },
+    "Tension": {
+      "additionalProperties": false,
+      "description": "人物思想中的内在矛盾或历史争议。",
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "fidelity": {
+          "default": "inferred",
+          "enum": [
+            "documented",
+            "inferred",
+            "contested",
+            "unknown"
+          ],
+          "title": "Fidelity",
+          "type": "string"
+        },
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "title",
+        "description"
+      ],
+      "title": "Tension",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "子 agent 的研究成果。合并前允许不完整；status 标明是否需用户决策。",
+  "properties": {
+    "spec_id": {
+      "title": "Spec Id",
+      "type": "string"
+    },
+    "persona_id": {
+      "title": "Persona Id",
+      "type": "string"
+    },
+    "status": {
+      "default": "draft",
+      "enum": [
+        "draft",
+        "needs_user",
+        "complete"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "identity": {
+      "$ref": "#/$defs/PersonaIdentity"
+    },
+    "source_canon": {
+      "items": {
+        "$ref": "#/$defs/PersonaSource"
+      },
+      "title": "Source Canon",
+      "type": "array"
+    },
+    "quotes": {
+      "items": {
+        "$ref": "#/$defs/DossierQuote"
+      },
+      "title": "Quotes",
+      "type": "array"
+    },
+    "worldview": {
+      "$ref": "#/$defs/PersonaWorldview"
+    },
+    "decision_heuristics": {
+      "$ref": "#/$defs/DecisionHeuristics"
+    },
+    "rhetoric": {
+      "$ref": "#/$defs/Rhetoric"
+    },
+    "tensions": {
+      "items": {
+        "$ref": "#/$defs/Tension"
+      },
+      "title": "Tensions",
+      "type": "array"
+    },
+    "blind_spots": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Blind Spots",
+      "type": "array"
+    },
+    "red_lines": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Red Lines",
+      "type": "array"
+    },
+    "era_horizon": {
+      "default": "",
+      "title": "Era Horizon",
+      "type": "string"
+    },
+    "fidelity": {
+      "$ref": "#/$defs/FidelityNotes"
+    },
+    "open_questions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Open Questions",
+      "type": "array"
+    },
+    "curator_notes": {
+      "default": "",
+      "title": "Curator Notes",
+      "type": "string"
+    }
+  },
+  "required": [
+    "spec_id",
+    "persona_id",
+    "identity"
+  ],
+  "title": "PersonaDossier",
+  "type": "object"
+}

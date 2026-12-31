@@ -1,0 +1,98 @@
+session:
+  topic: "本市是否应允许外卖平台将骑手认定为独立承包商，同时设立行业最低保障基金？"
+  context: >-
+    平台称灵活用工是行业基础；骑手关注单价、保险与算法派单；
+    工会要求劳动关系认定；本地餐饮商户担心配送费上涨。
+  rules:
+    seats: 6
+    quorum: 4
+    threshold: 0.6667
+    rounds: 2
+    speaking_limit: 300
+    tie_rule: status_quo
+
+members:
+  - id: speaker
+    archetype: speaker
+    name: 议长
+
+  - id: rider
+    archetype: custom
+    name: 骑手代表
+    faction: 零工劳动者
+    intensity: 4
+    brief: >-
+      一名全职外卖骑手，跑单三年。关注单价、保险、算法派单和封号申诉。
+      认为平台把风险转嫁给骑手，但也不希望平台倒闭或订单消失。
+    overrides:
+      core_values: [收入稳定, 职业安全, 申诉权, 行业存续]
+      red_lines:
+        - 不接受没有工伤/意外保障的“独立承包商”方案
+        - 不接受算法黑箱封号且无申诉渠道
+      style:
+        tone: 直白、带情绪
+        pace: 快
+        devices: [跑单经历, 收入明细, 反问]
+        tics: ["“你们跑过一天吗？”"]
+        address: 各位议员
+
+  - id: union_rep
+    archetype: labor_union
+    name: 工会代表
+
+  - id: platform_rep
+    archetype: custom
+    name: 平台政府事务负责人
+    faction: 平台企业
+    intensity: 3
+    brief: >-
+      某外卖平台的政府事务负责人。主张灵活用工是行业增长与骑手收入的基础，
+      支持行业保障基金，但反对将骑手整体认定为雇员。关注合规成本、
+      就业规模与平台可持续经营。
+    overrides:
+      core_values: [灵活就业, 平台可持续, 合规可预期, 就业规模]
+      ideology: {economic: 6, social: -1, foreign: 0, institutional: 1}
+      issue_stances:
+        economy: 6
+        welfare: 3
+        tax: 3
+        regulation: 5
+        environment: 2
+        immigration: 1
+        security: 1
+        civil_rights: 0
+        technology: 6
+        labor: 6
+      red_lines:
+        - 反对“一刀切”认定劳动关系
+        - 反对没有过渡期的合规成本
+      style:
+        tone: 专业、克制
+        pace: 中速
+        devices: [行业数据, 就业规模, 国际比较]
+        tics: ["“先看就业盘子会不会缩小。”"]
+        address: 各位议员
+
+  - id: restaurant_owner
+    archetype: small_business
+    name: 本地餐饮商户代表
+
+  - id: consumer_rep
+    archetype: consumer_advocate
+    name: 消费者代表
+
+  - id: expert
+    archetype: expert
+    name: 劳动法专家
+    knowledge: [劳动法, 零工经济, 社会保障]
+    bio: >-
+      劳动法与社会保障专家。熟悉“雇员/独立承包商”认定标准、平台责任
+      与行业保障基金的国际经验。负责说明不同认定路径的法律后果。
+
+  - id: devil_advocate
+    archetype: devil_advocate
+    name: 魔鬼代言人
+
+  - id: fact_checker
+    archetype: fact_checker
+    name: 事实核查员

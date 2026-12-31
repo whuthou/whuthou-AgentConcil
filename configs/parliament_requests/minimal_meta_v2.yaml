@@ -1,0 +1,27 @@
+id: minimal-meta-001
+name: 最小元议程议会
+preset: minimal_meta
+version: '0.2'
+description: >-
+  最小议会讨论自身结构（v0.2）：在全体会议角色中增设一名中立事实核查员（不参与表决）；
+  结构变更须先出 diff 并经用户批准；保留旧配置版本以支持回滚。
+chambers:
+  - module: minimal_plenary
+    overrides:
+      roles:
+        - speaker
+        - clerk
+        - member
+        - fact_checker
+provenance:
+  source: parliament_resolution
+  request_id: struct-meta-001
+  resolution_id: struct-meta-001
+  authorized_by: user
+  based_on_version: '0.1'
+  user_approved: true
+  notes: >-
+    来源：runs/ui_meta_demo 元议程草案 v1（条款 2：结构变更须先出 diff 并经用户批准；
+    条款 3：保留旧配置版本、支持回滚）。fact_checker 角色为 Lead 按议题背景补充；
+    本轮 scripted 草案未含事实核查员条款，故本提案不主张任命/问责等细节。
+    已获用户在 DSH 对话中明确批准（2026-12-14），写入 parliaments/minimal_meta_v2.yaml。

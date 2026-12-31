@@ -1,0 +1,9 @@
+id: committee-001
+name: 委员会 + 大会
+preset: committee
+description: >-
+  普通议案流程：先由工作委员会起草与修订，再交大会表决。
+provenance:
+  source: user_request
+  request_id: committee-001
+  user_approved: false

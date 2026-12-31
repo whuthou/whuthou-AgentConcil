@@ -1,0 +1,10 @@
+id: minimal-meta-001
+name: 最小元议程议会
+preset: minimal_meta
+description: >-
+  最小议会讨论自身结构；结构变更须经用户批准，不能自动生效。
+provenance:
+  source: user_request
+  request_id: minimal-meta-001
+  user_approved: false
+  notes: 模式二最小元议程试点。

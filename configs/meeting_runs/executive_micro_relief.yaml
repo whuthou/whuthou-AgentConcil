@@ -1,0 +1,41 @@
+session_id: executive-micro-relief-001
+parliament: parliaments/executive_micro.yaml
+chamber_id: executive
+track_id: executive_micro
+topic: "是否批准向地震灾区派遣工程与医疗救援队？"
+background: >-
+  邻国发生强震，基础设施严重受损，灾区请求国际救援。执行委员会需决定
+  是否派遣一支工程与医疗救援队，期限 3 个月；预算与撤出条件尚需明确。
+agenda:
+  - id: a1
+    title: 灾区救援授权
+    description: 是否授权派遣工程与医疗救援队，并设定期限、预算与撤出条件。
+    kind: emergency
+draft:
+  title: 灾区救援授权草案
+  clauses:
+    - 授权派遣一支工程与医疗救援队，期限 3 个月。
+    - 任务以搜救、临时医疗与基础设施抢通为限。
+    - 预算由现有应急基金列支，单列账目并公开。
+    - 每 30 天提交评估报告，安全条件恶化时提前撤出。
+participants:
+  - id: president
+    name: 主席
+    role_id: president
+  - id: clerk
+    name: 书记
+    role_id: clerk
+  - id: hamilton
+    name: 亚历山大·汉密尔顿
+    role_id: permanent_member
+    persona_id: hamilton
+  - id: lincoln
+    name: 亚伯拉罕·林肯
+    role_id: permanent_member
+    persona_id: lincoln
+  - id: mandela
+    name: 纳尔逊·曼德拉
+    role_id: member
+    persona_id: mandela
+script: []
+notes: 执行轨道共识场景；用于验证执行委员会在低争议议题上的自动闭环。

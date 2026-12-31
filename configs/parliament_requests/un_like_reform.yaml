@@ -1,0 +1,29 @@
+id: un-like-reform-001
+name: 联合国式双轨议会 + 常任理事会
+preset: un_like
+description: >-
+  在联合国式双轨结构上，增加一个 9 席常任理事会，负责日常议程与紧急事务；
+  宪制轨道改为“大会 → 常任理事会 → 宪制会议”。该请求模拟“议会通过结构改革后，
+  由 Lead 按决议重新组装”的路径。
+chambers:
+  - module: assembly
+  - module: executive
+  - module: constitutional
+  - module: standing_council
+tracks:
+  - module: assembly_track
+  - module: executive_track
+  - module: constitutional_track
+    overrides:
+      chambers: [assembly, standing_council, constitutional]
+      description: 宪制轨道先经常任理事会，再交宪制会议。
+provenance:
+  source: parliament_resolution
+  request_id: reform-001
+  resolution_id: reform-001
+  authorized_by: constitutional_track/final_vote
+  based_on_version: "0.1"
+  user_approved: true
+  notes: >-
+    来源：议会关于设立常任理事会的决议。Lead 只负责按决议组装，
+    不自行改变席位、门槛或否决权；差异需呈报用户复核。
