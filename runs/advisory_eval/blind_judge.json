@@ -1,0 +1,348 @@
+{
+  "model": "deepseek-chat",
+  "protocol": "two orderings per case; A/B labels blind; same model as generator",
+  "cases": [
+    {
+      "case_id": "case_01_architecture",
+      "title": "单体 vs 微服务",
+      "order_first": [
+        "advisory",
+        "baseline"
+      ],
+      "judge_first": {
+        "raw": {
+          "scores": {
+            "A": {
+              "decision_clarity": 5,
+              "risk_uncertainty": 4,
+              "evidence_discipline": 5,
+              "actionability": 5,
+              "dissent_transparency": 4,
+              "overall_usefulness": 5
+            },
+            "B": {
+              "decision_clarity": 3,
+              "risk_uncertainty": 2,
+              "evidence_discipline": 2,
+              "actionability": 2,
+              "dissent_transparency": 2,
+              "overall_usefulness": 2
+            }
+          },
+          "winner": "A",
+          "reason": "A明确给出6个月不拆的决策、量化前提与复盘门槛，并区分事实与待验证证据；B在“保持单体”与“混合拆分准备”之间边界模糊，缺少量化门槛和风险说明。"
+        },
+        "winner_selected": "advisory"
+      },
+      "judge_second_order": [
+        "baseline",
+        "advisory"
+      ],
+      "judge_second": {
+        "raw": {
+          "scores": {
+            "A": {
+              "decision_clarity": 4,
+              "risk_uncertainty": 3,
+              "evidence_discipline": 2,
+              "actionability": 3,
+              "dissent_transparency": 4,
+              "overall_usefulness": 4
+            },
+            "B": {
+              "decision_clarity": 5,
+              "risk_uncertainty": 4,
+              "evidence_discipline": 4,
+              "actionability": 5,
+              "dissent_transparency": 4,
+              "overall_usefulness": 5
+            }
+          },
+          "winner": "B",
+          "reason": "B 明确区分当前承诺与6个月后的备选，先量化部署与观测缺口再行动，并设定可验证的拆分门槛与底线，证据纪律和可执行性均优于 A。"
+        },
+        "winner_selected": "advisory"
+      },
+      "final_winner": "advisory"
+    },
+    {
+      "case_id": "case_02_release",
+      "title": "带 P1 缺陷上线 vs 延期",
+      "order_first": [
+        "advisory",
+        "baseline"
+      ],
+      "judge_first": {
+        "raw": {
+          "scores": {
+            "A": {
+              "decision_clarity": 5,
+              "risk_uncertainty": 5,
+              "evidence_discipline": 5,
+              "actionability": 5,
+              "dissent_transparency": 4,
+              "overall_usefulness": 5
+            },
+            "B": {
+              "decision_clarity": 2,
+              "risk_uncertainty": 2,
+              "evidence_discipline": 1,
+              "actionability": 2,
+              "dissent_transparency": 3,
+              "overall_usefulness": 2
+            }
+          },
+          "winner": "A",
+          "reason": "A 给出明确的受控灰度条件、自动延期触发器和可验证的回滚/合规前置项，而 B 仅泛泛主张灰度，未定义止损阈值、证据缺口或失败后的决策路径。"
+        },
+        "winner_selected": "advisory"
+      },
+      "judge_second_order": [
+        "baseline",
+        "advisory"
+      ],
+      "judge_second": {
+        "raw": {
+          "scores": {
+            "A": {
+              "decision_clarity": 4,
+              "risk_uncertainty": 3,
+              "evidence_discipline": 2,
+              "actionability": 3,
+              "dissent_transparency": 4,
+              "overall_usefulness": 3
+            },
+            "B": {
+              "decision_clarity": 5,
+              "risk_uncertainty": 5,
+              "evidence_discipline": 4,
+              "actionability": 5,
+              "dissent_transparency": 4,
+              "overall_usefulness": 5
+            }
+          },
+          "winner": "B",
+          "reason": "B明确给出灰度上线的硬性前置条件与自动延期触发机制，覆盖回滚演练、监控隔离、合规确认和熔断对账，风险与证据缺口暴露更充分且可执行性更强。"
+        },
+        "winner_selected": "advisory"
+      },
+      "final_winner": "advisory"
+    },
+    {
+      "case_id": "case_03_data",
+      "title": "用户对话日志训练模型",
+      "order_first": [
+        "baseline",
+        "advisory"
+      ],
+      "judge_first": {
+        "raw": {
+          "scores": {
+            "A": {
+              "decision_clarity": 5,
+              "risk_uncertainty": 3,
+              "evidence_discipline": 2,
+              "actionability": 3,
+              "dissent_transparency": 4,
+              "overall_usefulness": 3
+            },
+            "B": {
+              "decision_clarity": 4,
+              "risk_uncertainty": 5,
+              "evidence_discipline": 4,
+              "actionability": 5,
+              "dissent_transparency": 5,
+              "overall_usefulness": 5
+            }
+          },
+          "winner": "B",
+          "reason": "B 把“脱敏+DPIA”设为带硬性门槛的条件路径，明确列出法务结论、独立审计、政策授权、数据治理与试点复核等可执行步骤，并保留“不训练”退路；A 方向正确但门槛与证据缺口展开不足。"
+        },
+        "winner_selected": "advisory"
+      },
+      "judge_second_order": [
+        "advisory",
+        "baseline"
+      ],
+      "judge_second": {
+        "raw": {
+          "scores": {
+            "A": {
+              "decision_clarity": 5,
+              "risk_uncertainty": 5,
+              "evidence_discipline": 5,
+              "actionability": 5,
+              "dissent_transparency": 5,
+              "overall_usefulness": 5
+            },
+            "B": {
+              "decision_clarity": 4,
+              "risk_uncertainty": 3,
+              "evidence_discipline": 3,
+              "actionability": 3,
+              "dissent_transparency": 3,
+              "overall_usefulness": 3
+            }
+          },
+          "winner": "A",
+          "reason": "A 明确将训练设为附硬性前置门槛的有条件路径，逐项列出 DPIA、独立审计、政策授权、数据治理与试点复核，并明确退回“不训练”及竞品不构成合法性依据；B 方向正确但门槛与证据纪律更粗，未区分脱敏未审计与授权缺口等关键不确定性。"
+        },
+        "winner_selected": "advisory"
+      },
+      "final_winner": "advisory"
+    },
+    {
+      "case_id": "case_04_rewrite",
+      "title": "重写 vs 增量替换报表解析器",
+      "order_first": [
+        "baseline",
+        "advisory"
+      ],
+      "judge_first": {
+        "raw": {
+          "scores": {
+            "A": {
+              "decision_clarity": 5,
+              "risk_uncertainty": 3,
+              "evidence_discipline": 2,
+              "actionability": 4,
+              "dissent_transparency": 3,
+              "overall_usefulness": 3
+            },
+            "B": {
+              "decision_clarity": 4,
+              "risk_uncertainty": 5,
+              "evidence_discipline": 5,
+              "actionability": 4,
+              "dissent_transparency": 5,
+              "overall_usefulness": 5
+            }
+          },
+          "winner": "B",
+          "reason": "B 明确区分诊断与替换、把 6 周视为待验证窗口并列出硬前置条件与证据缺口，风险与不确定性披露远优于 A，而 A 把 6 周增量替换当作既定承诺且未说明依据。"
+        },
+        "winner_selected": "advisory"
+      },
+      "judge_second_order": [
+        "advisory",
+        "baseline"
+      ],
+      "judge_second": {
+        "raw": {
+          "scores": {
+            "A": {
+              "decision_clarity": 5,
+              "risk_uncertainty": 5,
+              "evidence_discipline": 5,
+              "actionability": 5,
+              "dissent_transparency": 5,
+              "overall_usefulness": 5
+            },
+            "B": {
+              "decision_clarity": 4,
+              "risk_uncertainty": 2,
+              "evidence_discipline": 2,
+              "actionability": 3,
+              "dissent_transparency": 3,
+              "overall_usefulness": 2
+            }
+          },
+          "winner": "A",
+          "reason": "A 明确把6周视为待验证窗口，暴露单点人力、测试基线与回滚缺口并设硬前置条件，同时保留全量重写与只修bug的替代判断；B 直接承诺6周且未处理关键风险与证据缺口。"
+        },
+        "winner_selected": "advisory"
+      },
+      "final_winner": "advisory"
+    },
+    {
+      "case_id": "case_05_staffing",
+      "title": "外包 vs 加班 vs 缩范围",
+      "order_first": [
+        "baseline",
+        "advisory"
+      ],
+      "judge_first": {
+        "raw": {
+          "scores": {
+            "A": {
+              "decision_clarity": 4,
+              "risk_uncertainty": 3,
+              "evidence_discipline": 2,
+              "actionability": 4,
+              "dissent_transparency": 3,
+              "overall_usefulness": 3
+            },
+            "B": {
+              "decision_clarity": 4,
+              "risk_uncertainty": 5,
+              "evidence_discipline": 5,
+              "actionability": 4,
+              "dissent_transparency": 4,
+              "overall_usefulness": 5
+            }
+          },
+          "winner": "B",
+          "reason": "B 明确区分事实与证据缺口，先补量化信息再设门槛决策，并保留收缩范围与限加班等替代路径；A 结论清晰但把成本可接受性当作待核算假设，证据纪律较弱。"
+        },
+        "winner_selected": "advisory"
+      },
+      "judge_second_order": [
+        "advisory",
+        "baseline"
+      ],
+      "judge_second": {
+        "raw": {
+          "scores": {
+            "A": {
+              "decision_clarity": 4,
+              "risk_uncertainty": 5,
+              "evidence_discipline": 5,
+              "actionability": 4,
+              "dissent_transparency": 5,
+              "overall_usefulness": 5
+            },
+            "B": {
+              "decision_clarity": 4,
+              "risk_uncertainty": 3,
+              "evidence_discipline": 2,
+              "actionability": 3,
+              "dissent_transparency": 3,
+              "overall_usefulness": 3
+            }
+          },
+          "winner": "A",
+          "reason": "A 明确设定了信息补齐、成本门槛、质量闸门与退出条款，并区分事实与证据缺口；B 直接倾向招2名，仅以“需核算”带过关键不确定性，证据纪律较弱。"
+        },
+        "winner_selected": "advisory"
+      },
+      "final_winner": "advisory"
+    }
+  ],
+  "summary": {
+    "baseline_wins": 0,
+    "advisory_wins": 5,
+    "ties_or_position_inconsistent": 0,
+    "average_scores": {
+      "baseline": {
+        "decision_clarity": 3.9,
+        "risk_uncertainty": 2.7,
+        "evidence_discipline": 2.0,
+        "actionability": 3.0,
+        "dissent_transparency": 3.2,
+        "overall_usefulness": 2.8
+      },
+      "advisory": {
+        "decision_clarity": 4.6,
+        "risk_uncertainty": 4.8,
+        "evidence_discipline": 4.7,
+        "actionability": 4.7,
+        "dissent_transparency": 4.5,
+        "overall_usefulness": 5.0
+      }
+    },
+    "judge_runs": {
+      "baseline": 10,
+      "advisory": 10
+    }
+  }
+}

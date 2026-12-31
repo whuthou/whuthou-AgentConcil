@@ -1,0 +1,13 @@
+{
+  "run_id": "dsh_multi_test",
+  "kind": "multi",
+  "scenario": "D:\\项目\\Council\\council\\plugins\\scenario-official\\scenarios\\un_like_micro_demo.yaml",
+  "parliament": "D:\\项目\\Council\\parliaments\\un_like_micro.yaml",
+  "out": "D:\\项目\\Council\\runs\\dsh_multi_test",
+  "backend": "scripted",
+  "model": "deepseek-chat",
+  "tally_policy": "default",
+  "renderer": "markdown",
+  "max_steps": 80,
+  "created_at": "2026-11-13T04:43:30+00:00"
+}
