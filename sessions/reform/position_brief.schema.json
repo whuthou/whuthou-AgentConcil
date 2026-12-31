@@ -1,0 +1,116 @@
+{
+  "$defs": {
+    "PositionEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "claim": {
+          "title": "Claim",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "quote": {
+          "default": "",
+          "title": "Quote",
+          "type": "string"
+        },
+        "fidelity": {
+          "default": "documented",
+          "enum": [
+            "documented",
+            "inferred",
+            "contested",
+            "unknown"
+          ],
+          "title": "Fidelity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "claim",
+        "source"
+      ],
+      "title": "PositionEvidence",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "议员拿到议题后的结构化立场；不是人物卡的一部分。",
+  "properties": {
+    "persona_id": {
+      "title": "Persona Id",
+      "type": "string"
+    },
+    "session_id": {
+      "title": "Session Id",
+      "type": "string"
+    },
+    "issue_framing": {
+      "title": "Issue Framing",
+      "type": "string"
+    },
+    "stakes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Stakes",
+      "type": "array"
+    },
+    "principles": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Principles",
+      "type": "array"
+    },
+    "provisional_position": {
+      "title": "Provisional Position",
+      "type": "string"
+    },
+    "confidence": {
+      "default": 0.5,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/PositionEvidence"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "uncertainties": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Uncertainties",
+      "type": "array"
+    },
+    "what_would_change_my_mind": {
+      "items": {
+        "type": "string"
+      },
+      "title": "What Would Change My Mind",
+      "type": "array"
+    },
+    "fidelity_flags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Fidelity Flags",
+      "type": "array"
+    }
+  },
+  "required": [
+    "persona_id",
+    "session_id",
+    "issue_framing",
+    "provisional_position"
+  ],
+  "title": "PositionBrief",
+  "type": "object"
+}

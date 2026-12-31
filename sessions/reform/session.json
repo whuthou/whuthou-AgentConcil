@@ -1,0 +1,91 @@
+{
+  "id": "reform-001",
+  "agenda_type": "meta",
+  "topic": "议会改革：是否设立常任理事、启用一票否决、扩充议员席位？",
+  "background": "当前议会是临时召集的，议事规则尚未固定。部分议员认为需要常任理事来提高 决策连续性，部分议员担心一票否决会导致少数绑架多数，也有人主张扩充席位 以增强代表性。任何规则修改最终都需要用户批准。",
+  "current_rules": {
+    "seats": 3,
+    "quorum": 3,
+    "threshold": 0.6667,
+    "rounds": 3,
+    "speaking_limit": 350,
+    "tie_rule": "status_quo",
+    "user_approval": true,
+    "recusal_policy": "agents_decide"
+  },
+  "options": [
+    "设立常任理事：由少数议员组成常设机构，负责日常议程与紧急决策。",
+    "启用一票否决：允许特定角色或一定比例的议员否决已经通过的表决。",
+    "扩充议员席位：增加席位以覆盖更多利益相关方，但降低决策速度。",
+    "维持现状：保留临时议会与现有规则，只做 minor 修正。"
+  ],
+  "decision_criteria": [
+    "合法性：规则修改是否经过适当程序并得到用户批准。",
+    "代表性：是否让更多受影响者进入决策过程。",
+    "效率：是否会让议会陷入瘫痪或少数绑架。",
+    "稳定性：是否降低政治危机与规则反复的概率。",
+    "可逆性：是否设置了复审、日落或废除机制。",
+    "利益冲突：提案者是否从规则修改中直接获益，是否披露/回避。"
+  ],
+  "world_state": null,
+  "rules": {
+    "seats": 3,
+    "quorum": 3,
+    "threshold": 0.6667,
+    "rounds": 3,
+    "speaking_limit": 350,
+    "tie_rule": "status_quo",
+    "user_approval": true,
+    "meta_threshold": 0.75,
+    "recusal_policy": "agents_decide",
+    "notes": ""
+  },
+  "assignments": [
+    {
+      "role": "speaker",
+      "persona": null,
+      "procedural": "speaker",
+      "name": "议长",
+      "seat": null
+    },
+    {
+      "role": "member",
+      "persona": "hamilton",
+      "procedural": null,
+      "name": null,
+      "seat": null
+    },
+    {
+      "role": "member",
+      "persona": "lincoln",
+      "procedural": null,
+      "name": null,
+      "seat": null
+    },
+    {
+      "role": "member",
+      "persona": "mandela",
+      "procedural": null,
+      "name": null,
+      "seat": null
+    },
+    {
+      "role": "fact_checker",
+      "persona": null,
+      "procedural": "fact_checker",
+      "name": "事实核查员",
+      "seat": null
+    }
+  ],
+  "user_authority": [
+    "批准、否决或退回任何规则修改。",
+    "决定是否接受议会关于回避、常任理事、一票否决与扩席的建议。",
+    "在议会无法形成结论时，要求重新审议或指定新的议程。"
+  ],
+  "deliverables": [
+    "议案文本与修正案",
+    "表决结果与少数派意见",
+    "给用户的决策简报（含利益冲突披露）"
+  ],
+  "notes": "本场是元议程：议会可以修改自身规则，但不能单方面生效。涉及自身权力时， 由议员自行判断是否披露/回避；议会也可以表决要求回避或废除回避规则。 若认为信息不足，可提案要求 Lead 补充情报或定义接口。"
+}

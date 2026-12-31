@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "council-role-cards"
+version = "0.2.0"
+description = "议会式多 Agent 人物内核与会议简报生成器"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2.0",
+  "PyYAML>=6.0",
+  "Jinja2>=3.0",
+]
+
+[tool.setuptools]
+packages = ["council", "council.plugin_impls"]
+
+[tool.setuptools.package-data]
+council = [
+  "data/*.yaml",
+  "data/expansion/*.yaml",
+  "data/personas/*.yaml",
+  "data/procedural/*.yaml",
+  "templates/*.j2",
+  "plugins/*/council.plugin.yaml",
+  "plugins/*/personas/*.yaml",
+  "plugins/*/procedural/*.yaml",
+  "plugins/*/parliaments/*.yaml",
+  "plugins/*/scenarios/*.yaml",
+]
