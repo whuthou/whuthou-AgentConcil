@@ -1,0 +1,15 @@
+id: council.backend.scripted
+version: 1.0.0
+api: council/1
+kind: agent-backend
+name: 脚本 Agent 后端
+description: 测试/回放用的 callable 后端
+license: MIT
+authors:
+- Council
+provides:
+  backends:
+  - scripted
+permissions: []
+entry:
+  python: council.plugin_impls.backend_scripted:register

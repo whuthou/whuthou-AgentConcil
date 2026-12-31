@@ -1,0 +1,22 @@
+id: council.parliament.official
+version: 1.0.0
+api: council/1
+kind: parliament-pack
+name: 官方议会配置包
+description: 当前已组装的议会配置
+license: CC-BY-4.0
+authors:
+- Council
+provides:
+  parliaments:
+  - committee
+  - executive_micro
+  - minimal
+  - un_like
+  - un_like_constitutional_micro
+  - un_like_micro
+  - un_like_reform
+  files:
+  - parliaments/*.yaml
+permissions:
+- fs.read:data

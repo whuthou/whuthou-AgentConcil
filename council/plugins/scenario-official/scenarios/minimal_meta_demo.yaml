@@ -1,0 +1,42 @@
+session_id: minimal-meta-001
+parliament: parliaments/minimal_meta.yaml
+chamber_id: plenary
+track_id: minimal_meta
+topic: "优化议会结构：是否增设事实核查员并约束结构变更？"
+background: >-
+  当前最小议会由议长、书记和三名议员组成，简单多数、用户最终批准。
+  本议题讨论：是否在议会中增设一名中立事实核查员，要求结构变更先出 diff、
+  经用户批准，并保留旧配置以便回滚。
+agenda:
+  - id: a1
+    title: 议会结构优化
+    description: 是否为议会增设事实核查员，并建立结构变更的 diff、用户批准与回滚机制。
+    kind: meta
+draft:
+  title: 议会结构优化草案
+  clauses:
+    - 试点结束前提交公开评估报告；未达门槛则自动退出；续办须重新表决。
+    - 议会增设一名中立事实核查员，由书记处任命，不参与表决，只负责核查事实与标注证据缺口。
+    - 任何涉及席位、门槛、角色或轨道的结构变更，须在实施前提供结构与 diff，并经用户批准。
+    - 每次结构变更保留旧配置版本，支持回滚；变更记录写入纪要。
+participants:
+  - id: speaker
+    name: 议长
+    role_id: speaker
+  - id: clerk
+    name: 书记
+    role_id: clerk
+  - id: hamilton
+    name: 亚历山大·汉密尔顿
+    role_id: member
+    persona_id: hamilton
+  - id: lincoln
+    name: 亚伯拉罕·林肯
+    role_id: member
+    persona_id: lincoln
+  - id: mandela
+    name: 纳尔逊·曼德拉
+    role_id: member
+    persona_id: mandela
+script: []
+notes: 模式二最小元议程试点：议会讨论自身结构，但变更须用户批准，不能自动生效。

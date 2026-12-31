@@ -1,0 +1,25 @@
+id: council.scenario.official
+version: 1.0.0
+api: council/1
+kind: scenario-pack
+name: 官方会议场景包
+description: minimal / executive / un_like 会议场景
+license: CC-BY-4.0
+authors:
+- Council
+provides:
+  scenarios:
+  - executive_micro_demo
+  - executive_micro_relief
+  - minimal_agent_demo
+  - minimal_demo
+  - minimal_gate
+  - un_like_constitutional_micro
+  - un_like_micro_demo
+  - un_like_micro_veto_demo
+  - un_like_micro_veto_demo2
+  - un_like_micro_veto_demo3
+  files:
+  - scenarios/*.yaml
+permissions:
+- fs.read:data

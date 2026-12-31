@@ -1,0 +1,15 @@
+id: council.policy.default
+version: 1.0.0
+api: council/1
+kind: policy-pack
+name: 默认计票策略
+description: 简单多数、2/3、共识、自定义门槛与常任否决
+license: MIT
+authors:
+- Council
+provides:
+  policies:
+  - default
+permissions: []
+entry:
+  python: council.plugin_impls.policy_default:register

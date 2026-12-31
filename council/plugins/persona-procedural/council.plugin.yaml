@@ -1,0 +1,20 @@
+id: council.persona.procedural
+version: 1.0.0
+api: council/1
+kind: persona-pack
+name: 程序角色包
+description: 议长、书记、事实核查员、魔鬼代言人、专家
+license: CC-BY-4.0
+authors:
+- Council
+provides:
+  procedural_roles:
+  - speaker
+  - clerk
+  - fact_checker
+  - devil_advocate
+  - expert
+  files:
+  - procedural/*.yaml
+permissions:
+- fs.read:data

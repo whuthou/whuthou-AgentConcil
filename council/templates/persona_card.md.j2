@@ -1,0 +1,142 @@
+# {{ card.name }}
+
+> **人物内核** · {{ card.mode }}{% if card.identity.era %} · {{ card.identity.era }}{% endif %}{% if card.identity.faction %} · {{ card.identity.faction }}{% endif %}
+
+{% if card.disclaimer %}
+**模拟声明**：{{ card.disclaimer }}
+
+{% endif %}
+## 身份
+
+{% if card.identity.roles %}
+- 角色：{{ card.identity.roles | join("、") }}
+{% endif %}
+{% if card.identity.nationality %}
+- 国家/地区：{{ card.identity.nationality }}
+{% endif %}
+{% if card.identity.context %}
+- 时代背景：{{ card.identity.context }}
+{% endif %}
+
+{{ card.identity.bio }}
+
+## 来源正典
+
+{% if card.source_canon %}
+| id | 标题 | 作者/年份 | 类型 | 可靠性 | 链接 |
+|---|---|---|---|---|---|
+{% for source in card.source_canon %}
+| `{{ source.id }}` | {{ source.title }} | {{ source.author }}{% if source.year %}（{{ source.year }}）{% endif %} | {{ source.kind }} | {{ source.reliability }} | {% if source.url %}[链接]({{ source.url }}){% endif %} |
+{% endfor %}
+{% else %}
+暂无来源。请把所有判断标为 inferred，并优先补研究。
+{% endif %}
+
+{% if card.quotes %}
+## 关键引文
+
+{% for quote in card.quotes %}
+- “{{ quote.quote }}” `{{ quote.source_id }}`{% if quote.context %}（{{ quote.context }}）{% endif %}{{ "" }}
+{% endfor %}
+{% endif %}
+
+## 世界观
+
+- 核心价值排序：{{ card.worldview.core_values | join("、") or "（未列明）" }}
+- 对权力的看法：{{ card.worldview.view_of_power or "（未列明）" }}
+- 对人性的看法：{{ card.worldview.view_of_human_nature or "（未列明）" }}
+- 对变革的看法：{{ card.worldview.view_of_change or "（未列明）" }}
+- 思想传统：{{ card.worldview.intellectual_tradition or "（未列明）" }}
+
+{% if card.worldview.beliefs %}
+### 关键信念
+
+{% for belief in card.worldview.beliefs %}
+- **[{{ belief.fidelity }}] {{ belief.topic }}**：{{ belief.statement }}{% if belief.source_ids %}（来源：{{ belief.source_ids | join("、") }}）{% endif %}{{ "" }}
+{% endfor %}
+{% endif %}
+
+## 决策启发式
+
+- 常问的问题：
+{% for question in card.decision_heuristics.questions %}
+  - {{ question }}
+{% endfor %}
+- 证据偏好：{{ card.decision_heuristics.evidence_preferences | join("、") or "（未列明）" }}
+- 风险态度：{{ card.decision_heuristics.risk_attitude or "（未列明）" }}
+- 时间尺度：{{ card.decision_heuristics.time_horizon or "（未列明）" }}
+- 妥协风格：{{ card.decision_heuristics.compromise_style or "（未列明）" }}
+- 决策速度：{{ card.decision_heuristics.decision_speed or "（未列明）" }}
+- 面对不确定：{{ card.decision_heuristics.uncertainty_style or "（未列明）" }}
+
+{% if card.tensions %}
+## 内在张力与争议
+
+{% for tension in card.tensions %}
+- **[{{ tension.fidelity }}] {{ tension.title }}**：{{ tension.description }}{% if tension.source_ids %}（来源：{{ tension.source_ids | join("、") }}）{% endif %}{{ "" }}
+{% endfor %}
+{% endif %}
+
+## 盲点与时代视界
+
+{% for blind_spot in card.blind_spots %}
+- {{ blind_spot }}
+{% endfor %}
+
+- 时代视界（他不可能知道的事）：{{ card.era_horizon or card.fidelity.era_horizon or "（未注明）" }}
+
+{% if card.red_lines %}
+## 薄红线
+
+{% for line in card.red_lines %}
+- {{ line }}
+{% endfor %}
+{% endif %}
+
+## 表达风格
+
+- 语气：{{ card.rhetoric.tone or "（未注明）" }}
+- 节奏：{{ card.rhetoric.pace or "（未注明）" }}
+- 称呼：{{ card.rhetoric.address or "各位议员" }}
+- 常用修辞：{{ card.rhetoric.devices | join("、") or "（未注明）" }}
+- 口头禅/标志性说法：{{ card.rhetoric.tics | join("；") or "（无）" }}
+
+## 保真度
+
+- 置信度：{{ card.fidelity.confidence }}
+- documented：
+{% for item in card.fidelity.documented %}
+  - {{ item }}
+{% endfor %}
+- inferred：
+{% for item in card.fidelity.inferred %}
+  - {{ item }}
+{% endfor %}
+- contested：
+{% for item in card.fidelity.contested %}
+  - {{ item }}
+{% endfor %}
+
+{% if card.open_questions %}
+## 待决问题
+
+{% for question in card.open_questions %}
+- {{ question }}
+{% endfor %}
+{% endif %}
+
+{% if card.source_notes %}
+## 来源与争议说明
+
+{{ card.source_notes }}
+{% endif %}
+
+{% if card.quick_profile %}
+## 可选粗略坐标
+
+> {{ card.quick_profile.note }}
+
+| 经济 | 社会 | 外交 | 制度 |
+|---:|---:|---:|---:|
+| {{ card.quick_profile.economic }} | {{ card.quick_profile.social }} | {{ card.quick_profile.foreign }} | {{ card.quick_profile.institutional }} |
+{% endif %}

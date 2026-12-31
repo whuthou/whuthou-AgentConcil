@@ -1,0 +1,42 @@
+session_id: minimal-agent-001
+parliament: parliaments/minimal.yaml
+chamber_id: plenary
+topic: "是否在社区图书馆增设夜间开放时段？"
+background: >-
+  社区图书馆目前 18:00 闭馆，部分上班族与学生希望延长到 22:00。
+  延长开放会增加人工、安保与能源成本，也可能影响周边居民。
+agenda:
+  - id: a1
+    title: 夜间开放试点
+    description: 是否举行为期 6 个月的夜间开放试点，并设置评估与退出机制。
+    kind: decision
+draft:
+  title: 社区图书馆夜间开放试点方案
+  clauses:
+    - 自批准之日起，举行为期 6 个月的夜间开放试点。
+    - 试点期间每周一至周五延长开放至 21:30，周末维持原时间。
+    - 增设夜间安保与值班人员，预算从图书馆年度结余中列支。
+    - 试点结束前一个月提交评估报告，若使用率低于阈值则自动退出。
+participants:
+  - id: speaker
+    name: 议长
+    role_id: speaker
+  - id: clerk
+    name: 书记
+    role_id: clerk
+  - id: lincoln
+    name: 亚伯拉罕·林肯
+    role_id: member
+    persona_id: lincoln
+  - id: hamilton
+    name: 亚历山大·汉密尔顿
+    role_id: member
+    persona_id: hamilton
+  - id: mandela
+    name: 纳尔逊·曼德拉
+    role_id: member
+    persona_id: mandela
+script: []
+notes: >-
+  Agent 接入验证场景：先由 meeting run 初始化状态，再对每位成员生成 prompt，
+  由 subagent/workflow 返回 MemberPlan JSON，Lead 通过 meeting act 写回。

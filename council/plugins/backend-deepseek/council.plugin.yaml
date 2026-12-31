@@ -1,0 +1,17 @@
+id: council.backend.deepseek
+version: 1.0.0
+api: council/1
+kind: agent-backend
+name: DeepSeek Agent 后端
+description: 通过 DeepSeek API 生成议员动作
+license: MIT
+authors:
+- Council
+provides:
+  backends:
+  - deepseek
+permissions:
+- model.call
+- network
+entry:
+  python: council.plugin_impls.backend_deepseek:register

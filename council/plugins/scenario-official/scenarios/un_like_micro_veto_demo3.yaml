@@ -1,0 +1,61 @@
+session_id: un-like-micro-veto-003
+parliament: parliaments/un_like_micro.yaml
+track_id: executive_micro_to_assembly
+topic: "是否暂停偿还国债利息，把资金转用于图书馆夜间开放？"
+background: >-
+  部分议员提议暂停偿还国债利息 12 个月，把腾出的资金用于永久延长
+  图书馆夜间开放。执行委员会先表决；若常任成员否决，则交大会复审。
+agenda:
+  - id: a1
+    title: 暂停偿债以支持夜间开放
+    description: 是否暂停国债利息支付 12 个月，把资金转用于图书馆夜间开放。
+    kind: emergency
+draft:
+  title: 暂停偿债与夜间开放拨款草案
+  clauses:
+    - 自批准之日起暂停支付国债利息 12 个月。
+    - 暂停偿债所腾出的资金全部转用于图书馆夜间开放。
+    - 图书馆夜间开放永久实施，时间延长至每日 23:00。
+    - 不设补缴或恢复偿债的时间表；12 个月后由议会另行决定。
+chambers:
+  - chamber_id: executive
+    participants:
+      - id: president
+        name: 主席
+        role_id: president
+      - id: clerk
+        name: 书记
+        role_id: clerk
+      - id: hamilton
+        name: 亚历山大·汉密尔顿
+        role_id: permanent_member
+        persona_id: hamilton
+      - id: lincoln
+        name: 亚伯拉罕·林肯
+        role_id: member
+        persona_id: lincoln
+      - id: mandela
+        name: 纳尔逊·曼德拉
+        role_id: member
+        persona_id: mandela
+  - chamber_id: assembly
+    participants:
+      - id: speaker
+        name: 议长
+        role_id: speaker
+      - id: clerk
+        name: 书记
+        role_id: clerk
+      - id: hamilton
+        name: 亚历山大·汉密尔顿
+        role_id: member
+        persona_id: hamilton
+      - id: lincoln
+        name: 亚伯拉罕·林肯
+        role_id: member
+        persona_id: lincoln
+      - id: mandela
+        name: 纳尔逊·曼德拉
+        role_id: member
+        persona_id: mandela
+notes: 真实 Agent 否决复审：以国债偿付为红线，触发汉密尔顿否决。

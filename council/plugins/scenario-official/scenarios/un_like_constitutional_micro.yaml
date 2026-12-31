@@ -1,0 +1,61 @@
+session_id: un-like-constitutional-micro-001
+parliament: parliaments/un_like_constitutional_micro.yaml
+track_id: assembly_to_constitutional_micro
+topic: "是否将议会表决记录与修正案文本在 7 日内公开？"
+background: >-
+  议会改革的一部分：公众要求提高透明度。大会先审议公开时限与例外，
+  再交宪制会议按 2/3 门槛和常任同意作最终决定。
+agenda:
+  - id: a1
+    title: 表决记录公开规则
+    description: 是否要求全体会议表决记录与修正案文本在 7 日内公开，并规定例外。
+    kind: meta
+draft:
+  title: 表决记录公开规则草案
+  clauses:
+    - 全体会议的表决记录与修正案文本应在会议结束后 7 日内公开。
+    - 涉及个人隐私、国家安全或未决调查的内容可作有限遮蔽，但须说明理由。
+    - 公开文本应便于检索，并保留至少 10 年。
+    - 由书记处负责公开，并每半年向议会报告执行情况。
+chambers:
+  - chamber_id: assembly
+    participants:
+      - id: speaker
+        name: 议长
+        role_id: speaker
+      - id: clerk
+        name: 书记
+        role_id: clerk
+      - id: hamilton
+        name: 亚历山大·汉密尔顿
+        role_id: member
+        persona_id: hamilton
+      - id: lincoln
+        name: 亚伯拉罕·林肯
+        role_id: member
+        persona_id: lincoln
+      - id: mandela
+        name: 纳尔逊·曼德拉
+        role_id: member
+        persona_id: mandela
+  - chamber_id: constitutional
+    participants:
+      - id: president
+        name: 主席
+        role_id: president
+      - id: clerk
+        name: 书记
+        role_id: clerk
+      - id: hamilton
+        name: 亚历山大·汉密尔顿
+        role_id: permanent_member
+        persona_id: hamilton
+      - id: lincoln
+        name: 亚伯拉罕·林肯
+        role_id: permanent_member
+        persona_id: lincoln
+      - id: mandela
+        name: 纳尔逊·曼德拉
+        role_id: member
+        persona_id: mandela
+notes: 宪制轨道验证：大会 → 宪制会议；2/3 + 常任同意 + 用户批准。

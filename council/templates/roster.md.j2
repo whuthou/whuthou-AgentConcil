@@ -1,0 +1,21 @@
+# {{ session.topic }} — 议员名册
+
+{% if session.context %}
+> {{ session.context }}
+{% endif %}
+
+- 有表决权议员：{{ voting_count }} 名
+{% if session.rules %}
+- 会议规则：{% for key, value in session.rules.items() %}{{ key }}={{ value }}{% if not loop.last %}；{% endif %}{% endfor %}
+{% endif %}
+
+
+| 姓名 | 角色 | 阵营 | 首优议题 | 表决 | 指纹 |
+|---|---|---|---|---|---|
+{% for card in cards %}
+| {{ card.name }} | {{ card.role_label }} | {{ card.faction }} | {% for issue in card.priorities %}{{ issue_names.get(issue, issue) }}{% if not loop.last %}、{% endif %}{% endfor %} | {{ "✓" if card.voting else "—" }} | `{{ card.fingerprint }}` |
+{% endfor %}
+
+{% if session.rules and session.rules.get("seats") is not none and session.rules.get("seats") != voting_count %}
+> 注意：规则声明席位数为 {{ session.rules.get("seats") }}，实际有表决权议员为 {{ voting_count }} 名。
+{% endif %}

@@ -1,0 +1,141 @@
+# {{ card.name }}
+
+> **{{ card.role_label }}** · {{ card.faction }}{% if card.era %} · {{ card.era }}{% endif %}{% if card.tagline %} · {{ card.tagline }}{% endif %}
+
+
+{% if card.disclaimer %}
+**模拟声明**：{{ card.disclaimer }}
+
+{% endif %}
+
+{% if card.inferred_traits %}
+**从简报推断的标签**：{{ card.inferred_traits | join("、") }}
+
+{% endif %}
+
+## 身份背景
+
+{{ card.bio }}
+
+{% if card.brief and card.brief not in card.bio %}
+**本场补充设定**：{{ card.brief }}
+
+{% endif %}
+## 政策坐标
+
+| 轴 | 值 | 位置 |
+|---|---:|---|
+{% for row in ideology_rows %}
+| {{ row.name }} | {{ "%+d"|format(row.value) }} | {{ row.label }} |
+{% endfor %}
+
+{% if stance_rows %}
+### 议题立场
+
+| 议题轴 | 位置 | 强度 |
+|---|---|---:|
+{% for row in stance_rows %}
+| {{ row.label }} | {{ row.position }} | {{ "%+d"|format(row.value) }} |
+{% endfor %}
+{% else %}
+本角色在十个标准议题轴上均为 0（程序性/中立角色，或未设置具体立场）。
+{% endif %}
+
+## 核心价值
+
+{% for value in card.core_values %}
+- {{ value }}
+{% endfor %}
+
+## 本场优先议题
+
+{% for issue in card.priorities %}
+- {{ issue_names.get(issue, issue) }}
+{% endfor %}
+
+## 红线 / 不可交易项
+
+{% for line in card.red_lines %}
+- {{ line }}
+{% endfor %}
+
+## 表达风格
+
+- 语气：{{ card.style.tone }}
+- 节奏：{{ card.style.pace }}
+- 称呼：{{ card.style.address }}
+{% if card.style.devices %}
+- 常用修辞：{{ card.style.devices | join("、") }}
+{% endif %}
+{% if card.style.tics %}
+- 口头禅/标志性说法：{{ card.style.tics | join("；") }}
+{% endif %}
+
+## 辩论战术
+
+{% for tactic in card.tactics %}
+- {{ tactic }}
+{% endfor %}
+
+## 盲点
+
+{% for blind_spot in card.blind_spots %}
+- {{ blind_spot }}
+{% endfor %}
+
+## 知识领域
+
+{{ card.knowledge | join("、") }}
+
+## 证据偏好
+
+{{ card.evidence_preferences | join("、") }}
+
+## 本场目标
+
+{% for goal in card.goals %}
+- {{ goal }}
+{% endfor %}
+
+{% if card.relationships %}
+## 人物关系
+
+{% for name, stance in card.relationships.items() %}
+- {{ name }}：{{ stance }}
+{% endfor %}
+{% endif %}
+
+## 行为约束
+
+{% for constraint in card.constraints %}
+- {{ constraint }}
+{% endfor %}
+
+{% if card.duties %}
+## 程序职责
+
+{% for duty in card.duties %}
+- {{ duty }}
+{% endfor %}
+{% endif %}
+
+## 元数据
+
+- id：`{{ card.id }}`
+- 原型：`{{ card.archetype }}`
+- 类型：`{{ card.kind }}`
+- 表决权：{{ "有" if card.voting else "无" }}
+- 立场强度：{{ card.intensity }}/5
+- 指纹：`{{ card.fingerprint }}`
+
+{% if card.source_notes %}
+## 来源与争议说明
+
+{{ card.source_notes }}
+{% endif %}
+
+## 系统提示词
+
+```text
+{{ card.system_prompt }}
+```

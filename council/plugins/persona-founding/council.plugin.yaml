@@ -1,0 +1,18 @@
+id: council.persona.founding
+version: 1.0.0
+api: council/1
+kind: persona-pack
+name: 建国人物包
+description: 人物内核：汉密尔顿、林肯、曼德拉
+license: CC-BY-4.0
+authors:
+- Council
+provides:
+  personas:
+  - hamilton
+  - lincoln
+  - mandela
+  files:
+  - personas/*.yaml
+permissions:
+- fs.read:data

@@ -1,0 +1,56 @@
+# {{ brief.topic }} — 议会名册
+
+> 议程类型：{{ brief.agenda_type }} · 会话 ID：`{{ brief.id }}`
+
+{% if brief.background %}
+{{ brief.background }}
+{% endif %}
+
+## 规则
+
+- 席位（有表决权）：{{ brief.rules.seats if brief.rules.seats is not none else "未指定" }}
+- 法定人数：{{ brief.rules.quorum if brief.rules.quorum is not none else "未指定" }}
+- 通过门槛：{{ brief.rules.threshold }}
+- 轮次：{{ brief.rules.rounds }}
+- 发言限制：{{ brief.rules.speaking_limit }} 字
+- 平票规则：{{ brief.rules.tie_rule }}
+- 用户批准：{{ "需要" if brief.rules.user_approval else "不需要" }}
+- 回避政策：{{ brief.rules.recusal_policy }}
+
+| 姓名 | 角色 | 类型 | 表决权 | 中立 |
+|---|---|---|---|---|
+{% for prompt in prompts %}
+| {{ prompt.name }} | {{ role_labels.get(prompt.role, prompt.role) }} | {{ prompt.persona_id or ("程序:" ~ prompt.procedural_role) }} | {{ "✓" if prompt.voting else "—" }} | {{ "✓" if prompt.neutrality else "—" }} |
+{% endfor %}
+
+{% if brief.user_authority %}
+## 用户保留的最终权力
+
+{% for item in brief.user_authority %}
+- {{ item }}
+{% endfor %}
+{% endif %}
+
+{% if brief.deliverables %}
+## 本场产出
+
+{% for item in brief.deliverables %}
+- {{ item }}
+{% endfor %}
+{% endif %}
+
+{% if brief.world_state and brief.world_state.intelligence_gaps %}
+## 情报缺口
+
+{% for item in brief.world_state.intelligence_gaps %}
+- {{ item }}
+{% endfor %}
+{% endif %}
+
+{% if brief.options %}
+## 待考虑选项
+
+{% for option in brief.options %}
+- {{ option }}
+{% endfor %}
+{% endif %}

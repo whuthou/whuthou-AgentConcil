@@ -1,0 +1,16 @@
+id: council.renderer.markdown
+version: 1.0.0
+api: council/1
+kind: renderer
+name: Markdown 纪要渲染器
+description: 把会议状态渲染为 Markdown 纪要
+license: MIT
+authors:
+- Council
+provides:
+  renderers:
+  - markdown
+permissions:
+- fs.read:data
+entry:
+  python: council.plugin_impls.renderer_markdown:register

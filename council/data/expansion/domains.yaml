@@ -1,0 +1,157 @@
+# 议题 -> 利益相关方扩展建议
+#
+# 用途：当议会决定“本议题还需要哪些身份”时，给出可解释的候选席位。
+# 这里只做关键词匹配与排序，最终是否扩席由议会/用户决定。
+
+domains:
+  - key: energy
+    label: 能源与环境
+    keywords: [能源, 电力, 电价, 电网, 风电, 光伏, 核能, 煤, 碳, 气候, 环保, 减排, 生态]
+    seats:
+      - archetype: environmental_ngo
+        reason: 能源转型的直接倡导者，会要求减排约束与环境外部性定价。
+      - archetype: energy_industry
+        reason: 供给方与电网运营方，关注系统可靠性、投资回收与转型节奏。
+      - archetype: consumer_advocate
+        reason: 电价与能源可负担性的直接承受者。
+      - archetype: fiscal_hawk
+        reason: 关注补贴规模、资产搁浅与跨代财政成本。
+
+  - key: labor
+    label: 劳工与就业
+    keywords: [劳工, 工会, 工人, 骑手, 外卖, 最低工资, 加班, 就业, 裁员, 劳动, 社保]
+    seats:
+      - archetype: labor_union
+        reason: 直接代表受影响劳工，关注工资、工时、职业安全与过渡安排。
+      - archetype: small_business
+        reason: 用工成本的直接承担者，关注合规负担与雇佣灵活性。
+      - archetype: taxpayer_advocate
+        reason: 关注补贴与转移支付的财政来源与绩效。
+      - archetype: youth_advocate
+        reason: 青年就业与实习/零工群体的代表。
+
+  - key: technology
+    label: 科技与平台
+    keywords: [技术, 科技, 数字, 人工智能, AI, 平台, 算法, 数据, 隐私, 芯片, 创新, 自动化]
+    seats:
+      - archetype: tech_industry
+        reason: 技术供给方，关注监管沙盒、人才与产业竞争。
+      - archetype: civil_liberties
+        reason: 关注隐私、算法问责、言论与正当程序。
+      - archetype: labor_union
+        reason: 关注自动化对岗位与技能的影响。
+      - archetype: security_establishment
+        reason: 关注技术供应链安全与出口管制。
+
+  - key: welfare
+    label: 福利与医疗
+    keywords: [福利, 医疗, 医保, 健康, 育儿, 养老, 失业, 救助, 社保, 药品]
+    seats:
+      - archetype: public_health
+        reason: 关注可及性、预防与健康不平等。
+      - archetype: taxpayer_advocate
+        reason: 关注长期财政承诺与支出效率。
+      - archetype: labor_union
+        reason: 关注劳动者福利与雇主缴费负担。
+      - archetype: youth_advocate
+        reason: 关注育儿、教育负担与代际公平。
+
+  - key: security
+    label: 安全与外交
+    keywords: [安全, 国防, 军事, 战争, 威慑, 边境, 反恐, 盟友, 制裁, 情报]
+    seats:
+      - archetype: security_establishment
+        reason: 提供威胁评估与能力可行性。
+      - archetype: civil_liberties
+        reason: 审查监控、紧急状态与权利限制。
+      - archetype: fiscal_hawk
+        reason: 关注国防投入的机会成本与长期预算。
+      - archetype: rural_constituency
+        reason: 关注军事基地、地方经济与兵源。
+
+  - key: housing
+    label: 住房与土地
+    keywords: [住房, 房价, 租金, 保障房, 土地, 拆迁, 社区, 城市更新, 租赁]
+    seats:
+      - archetype: youth_advocate
+        reason: 首次购房/租房群体，关注可负担性。
+      - archetype: small_business
+        reason: 本地商户与物业持有者，关注租金与社区活力。
+      - archetype: rural_constituency
+        reason: 关注土地用途、地方自主与补偿。
+      - archetype: fiscal_hawk
+        reason: 关注补贴与基础设施的财政成本。
+
+  - key: trade
+    label: 贸易与产业
+    keywords: [贸易, 关税, 出口, 进口, 供应链, 制造, 产业, 全球化, 补贴, 投资]
+    seats:
+      - archetype: small_business
+        reason: 供应链与成本冲击的直接承受者。
+      - archetype: labor_union
+        reason: 关注制造业岗位与贸易调整援助。
+      - archetype: tech_industry
+        reason: 关注出口管制、供应链与技术竞争。
+      - archetype: consumer_advocate
+        reason: 关注关税与进口限制对价格的影响。
+
+  - key: education
+    label: 教育与科研
+    keywords: [教育, 学校, 教师, 学生, 大学, 科研, 培训, 学费, 课程]
+    seats:
+      - archetype: education_sector
+        reason: 直接提供教育服务，关注预算、教师与课程。
+      - archetype: youth_advocate
+        reason: 学生与青年群体，关注负担与机会。
+      - archetype: taxpayer_advocate
+        reason: 关注教育支出的绩效与公平。
+      - archetype: labor_union
+        reason: 关注教师/教职工的劳动条件。
+
+  - key: health
+    label: 公共卫生
+    keywords: [公共卫生, 防疫, 医院, 医生, 护士, 药品, 疫苗, 医保, 健康]
+    seats:
+      - archetype: public_health
+        reason: 提供流行病学与成本效果证据。
+      - archetype: consumer_advocate
+        reason: 关注患者价格、可及性与救济。
+      - archetype: fiscal_hawk
+        reason: 关注医保支出的长期可持续性。
+      - archetype: labor_union
+        reason: 关注医护人员的劳动条件与人员短缺。
+
+  - key: rights
+    label: 权利与治理
+    keywords: [权利, 自由, 隐私, 言论, 平权, 少数, 法治, 选举, 投票, 监督, 腐败]
+    seats:
+      - archetype: civil_liberties
+        reason: 直接审查权利影响与程序保障。
+      - archetype: youth_advocate
+        reason: 关注数字权利与代际参与。
+      - archetype: security_establishment
+        reason: 提供安全与执法视角的对照。
+      - archetype: taxpayer_advocate
+        reason: 关注治理成本与问责。
+
+  - key: rural
+    label: 乡村与地方
+    keywords: [乡村, 农村, 农业, 农民, 地方, 县城, 基层, 土地, 粮食, 交通]
+    seats:
+      - archetype: rural_constituency
+        reason: 直接代表地方社区与执行末端。
+      - archetype: environmental_ngo
+        reason: 关注农业面源污染、生态与土地用途。
+      - archetype: small_business
+        reason: 关注本地经营与基础设施。
+      - archetype: fiscal_hawk
+        reason: 关注地方财政与转移支付效率。
+
+# 议题未命中任何领域时的通用补充
+generic:
+  - archetype: consumer_advocate
+    reason: 议题未命中特定领域，补充终端用户/消费者视角。
+  - archetype: fiscal_hawk
+    reason: 任何支出型议案都需要财政可行性审查。
+  - archetype: civil_liberties
+    reason: 任何授权型议案都需要权利与程序审查。
